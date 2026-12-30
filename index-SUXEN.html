@@ -1,0 +1,3481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="suxen-version" content="2.0.0" />
+  <meta name="suxen-build" content="2026-12-30" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SUXEN" />
+  <meta name="theme-color" content="#070A10" />
+  <title>SUXEN — Command Center</title>
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322D3EE'/%3E%3Cstop offset='100%25' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='%23070A10'/%3E%3Crect x='8' y='8' width='112' height='112' rx='22' fill='none' stroke='url(%23g)' stroke-width='4' opacity='0.6'/%3E%3Cpath d='M36 42h56l-36 44h36' fill='none' stroke='url(%23g)' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='94' cy='38' r='6' fill='%2322D3EE'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
+  <style>
+    :root {
+      --bg: #070A10;
+      --bg-elevated: #0D121C;
+      --bg-card: #111826;
+      --bg-card-hover: #161F30;
+      --bg-input: #0A0F18;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text: #F4F7FB;
+      --text-secondary: #9AA7BD;
+      --text-muted: #66758E;
+
+      --cyan: #22D3EE;
+      --cyan-soft: rgba(34, 211, 238, 0.13);
+      --cyan-border: rgba(34, 211, 238, 0.34);
+
+      --blue: #60A5FA;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.35);
+
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.35);
+
+      --red: #F43F5E;
+      --red-soft: rgba(244, 63, 94, 0.14);
+      --red-border: rgba(244, 63, 94, 0.35);
+
+      --purple: #A78BFA;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 22px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --rail-width: 248px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(900px 480px at 8% -8%, rgba(34, 211, 238, 0.09), transparent 60%),
+        radial-gradient(700px 420px at 92% 0%, rgba(59, 130, 246, 0.08), transparent 58%);
+      background-attachment: fixed;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Update Banner */
+    .update-banner {
+      display: none;
+      position: fixed;
+      top: calc(var(--safe-top) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: linear-gradient(135deg, #0E7490, #1D4ED8);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: calc(100vw - 24px);
+    }
+    .update-banner.show {
+      display: flex;
+    }
+    .update-banner button {
+      background: #FFFFFF;
+      color: #070A10;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Desktop Left Rail */
+    .side-rail {
+      display: none;
+      width: var(--rail-width);
+      flex-shrink: 0;
+      background: rgba(11, 15, 24, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-right: 1px solid var(--border);
+      padding: 22px 16px;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 40;
+      overflow-y: auto;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 6px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(59, 130, 246, 0.16));
+      border: 1px solid var(--cyan-border);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.18);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rail-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .rail-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rail-btn:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+
+    .rail-btn.active {
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+      color: #FFFFFF;
+    }
+
+    .rail-btn.active svg {
+      color: var(--cyan);
+    }
+
+    .nav-badge {
+      background: var(--cyan);
+      color: #041017;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .nav-badge.empty {
+      display: none;
+    }
+
+    .rail-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0 8px;
+      margin-bottom: 6px;
+    }
+
+    .rail-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rail-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .rail-link:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .rail-link.primary-hub {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(59, 130, 246, 0.14));
+      border-color: var(--cyan-border);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .rail-footer {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      margin-right: 6px;
+    }
+
+    /* Main Content Wrapper */
+    .main-area {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(88px + var(--safe-bottom));
+    }
+
+    /* Sticky Mobile & Desktop Top Bar */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 10, 16, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + var(--safe-top)) 16px 10px;
+    }
+
+    .top-header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .mobile-brand .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+    }
+
+    .mobile-brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .version-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+    }
+
+    .desktop-page-heading {
+      display: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      min-height: 38px;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #22D3EE, #3B82F6);
+      color: #041017;
+      border-color: transparent;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(34, 211, 238, 0.22);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.07);
+      background: linear-gradient(135deg, #22D3EE, #3B82F6);
+    }
+
+    .btn-hub {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(59, 130, 246, 0.2));
+      border: 1px solid var(--cyan-border);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .btn-hub:hover {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.26), rgba(59, 130, 246, 0.28));
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-secondary);
+      padding: 7px 10px;
+      min-height: 34px;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: #FDA4AF;
+    }
+
+    .btn-danger:hover {
+      background: rgba(244, 63, 94, 0.24);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      min-height: 32px;
+      border-radius: 8px;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeSlide 0.18s ease-out;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Telemetry Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Focus Queue Hero */
+    .focus-card {
+      background: linear-gradient(135deg, rgba(17, 24, 38, 0.98), rgba(14, 24, 42, 0.95));
+      border: 1px solid var(--cyan-border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(34, 211, 238, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .focus-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .focus-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .focus-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .focus-action-text {
+      font-size: 14px;
+      color: #DCE5F2;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .focus-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 16px; /* Prevents iOS Safari auto-zoom */
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-wrap .input {
+      padding-left: 38px;
+      font-size: 15px;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+    }
+
+    .textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .filter-chip.active {
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+      color: #FFFFFF;
+    }
+
+    /* Project Cards Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      transition: border-color 0.18s ease, transform 0.15s ease;
+      position: relative;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .project-card.priority-high {
+      border-left: 3px solid var(--cyan);
+    }
+
+    .project-card.status-done {
+      opacity: 0.78;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+    }
+
+    .pill-status-active {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: #6EE7B7;
+      cursor: pointer;
+    }
+
+    .pill-status-paused {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #FCD34D;
+      cursor: pointer;
+    }
+
+    .pill-status-blocked {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: #FDA4AF;
+      cursor: pointer;
+    }
+
+    .pill-status-done {
+      background: var(--blue-soft);
+      border-color: rgba(96, 165, 250, 0.35);
+      color: #93C5FD;
+      cursor: pointer;
+    }
+
+    .pill-cat {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+
+    .pill-time {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.28);
+      color: #FDE68A;
+    }
+
+    .pill-ai-gemini {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(96, 165, 250, 0.34);
+      color: #93C5FD;
+    }
+
+    .pill-ai-chatgpt {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.34);
+      color: #6EE7B7;
+    }
+
+    .pill-ai-claude {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.34);
+      color: #FCD34D;
+    }
+
+    .card-title-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .card-stage {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Progress Section */
+    .progress-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .progress-pct {
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .nudge-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nudge-btn {
+      min-width: 44px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .nudge-btn:hover {
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+      color: var(--cyan);
+    }
+
+    .nudge-btn:active {
+      transform: scale(0.94);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #06B6D4, #3B82F6);
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-fill.high {
+      background: linear-gradient(90deg, #10B981, #22D3EE);
+    }
+
+    /* Next Action Box */
+    .next-box {
+      background: rgba(7, 10, 16, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .next-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .next-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .next-text {
+      font-size: 13.5px;
+      color: #E5ECF6;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Expandable Notes */
+    .notes-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+    .notes-toggle:hover {
+      color: var(--text-secondary);
+    }
+
+    .notes-body {
+      display: none;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.025);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      line-height: 1.5;
+    }
+
+    .notes-body.open {
+      display: block;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .card-links, .card-utils {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: #DCE5F2;
+      transition: all 0.15s ease;
+    }
+
+    .ext-link:hover {
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+      color: #FFFFFF;
+    }
+
+    .ext-link.play-link {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: #6EE7B7;
+    }
+
+    /* Section Cards for AI Sync, Inbox, System */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 3px 0 0;
+    }
+
+    /* Smart Import Preview */
+    .import-preview {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid var(--cyan-border);
+      font-size: 13px;
+    }
+
+    .import-preview.show {
+      display: block;
+    }
+
+    .import-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preview-kv {
+      background: rgba(7, 10, 16, 0.65);
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .preview-k {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .preview-v {
+      font-size: 13px;
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Handoff Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .log-item {
+      background: rgba(7, 10, 16, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .log-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .log-date {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .log-summary {
+      font-size: 13.5px;
+      color: #E2EAF4;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .log-next {
+      font-size: 12.5px;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.07);
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(34, 211, 238, 0.16);
+    }
+
+    /* Inbox */
+    .inbox-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .inbox-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .inbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .inbox-item {
+      background: rgba(7, 10, 16, 0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .inbox-item.done {
+      opacity: 0.55;
+    }
+
+    .inbox-text {
+      font-size: 14.5px;
+      color: #FFFFFF;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .inbox-item.done .inbox-text {
+      text-decoration: line-through;
+    }
+
+    .inbox-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* System Launchpad & Charts */
+    .launcher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+    }
+
+    .launcher-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 10, 16, 0.65);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .launcher-tile:hover {
+      border-color: var(--cyan-border);
+      background: rgba(34, 211, 238, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .launcher-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .launcher-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .launcher-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stats-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stat-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .stat-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    /* Bottom Mobile Tab Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(9, 13, 21, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(8px + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+    }
+
+    .tab-btn .tab-dot-badge {
+      position: absolute;
+      top: 3px;
+      right: calc(50% - 19px);
+      background: var(--cyan);
+      color: #041017;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 16px;
+      height: 16px;
+      line-height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    .tab-btn .tab-dot-badge.empty {
+      display: none;
+    }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 5, 10, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0F1522;
+      border: 1px solid var(--border-strong);
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px calc(22px + var(--safe-bottom));
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: #162033;
+      color: #FFFFFF;
+      border: 1px solid var(--cyan-border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 250;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 16px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+    }
+
+    .code-box {
+      background: #06090F;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #CBD5E1;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    .guide-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .guide-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: rgba(7, 10, 16, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Responsive Desktop Breakpoints */
+    @media (min-width: 700px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+      }
+      .two-col-grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+      .modal-sheet {
+        border-radius: var(--radius-xl);
+        padding: 24px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .side-rail {
+        display: flex;
+      }
+      .main-area {
+        margin-left: var(--rail-width);
+        padding-bottom: 32px;
+      }
+      .bottom-nav {
+        display: none;
+      }
+      .mobile-brand {
+        display: none;
+      }
+      .desktop-page-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .desktop-page-title {
+        font-size: 18px;
+        font-weight: 800;
+        margin: 0;
+      }
+      .toast {
+        bottom: 24px;
+      }
+      .container {
+        padding: 24px 28px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Auto-Update Notification Banner -->
+  <div id="updateBanner" class="update-banner" role="alert">
+    <span id="updateBannerText">New SUXEN version available</span>
+    <button type="button" id="reloadAppBtn">Update Now</button>
+  </div>
+
+  <div class="app-shell">
+    <!-- Desktop Side Rail -->
+    <aside class="side-rail" aria-label="Main navigation">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16L8 18h12"></path>
+            <circle cx="19" cy="6" r="1.5" fill="#22D3EE" stroke="none"></circle>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">SUXEN</div>
+          <div class="brand-sub mono">V2.0 · JORIS HUD</div>
+        </div>
+      </div>
+
+      <nav class="rail-nav">
+        <button type="button" class="rail-btn active" data-tab="command">
+          <span class="rail-btn-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            Command
+          </span>
+          <span class="nav-badge mono" id="railProjectCount">5</span>
+        </button>
+
+        <button type="button" class="rail-btn" data-tab="sync">
+          <span class="rail-btn-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            AI Sync
+          </span>
+          <span class="nav-badge mono" id="railLogCount">4</span>
+        </button>
+
+        <button type="button" class="rail-btn" data-tab="inbox">
+          <span class="rail-btn-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+            Inbox
+          </span>
+          <span class="nav-badge mono empty" id="railInboxCount">0</span>
+        </button>
+
+        <button type="button" class="rail-btn" data-tab="system">
+          <span class="rail-btn-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            System
+          </span>
+        </button>
+      </nav>
+
+      <div>
+        <div class="rail-section-label">Quick Launch</div>
+        <div class="rail-links">
+          <a id="railDriveHubLink" class="rail-link primary-hub" href="#" target="_blank" rel="noopener noreferrer">
+            <span>Drive AI Hub</span>
+            <span>↗</span>
+          </a>
+          <a class="rail-link" href="https://github.com/5274zpwnkr-dot" target="_blank" rel="noopener noreferrer">
+            <span>GitHub Profile</span>
+            <span>↗</span>
+          </a>
+          <a class="rail-link" href="https://5274zpwnkr-dot.github.io/open-wrld-game-prague/" target="_blank" rel="noopener noreferrer">
+            <span>Play Prague Drive</span>
+            <span>▶</span>
+          </a>
+          <a class="rail-link" href="https://github.com/5274zpwnkr-dot/Spielberg-F1" target="_blank" rel="noopener noreferrer">
+            <span>Spielberg-F1 Repo</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <span><span class="status-dot"></span>Local Save Active</span>
+          <span class="mono" style="color:var(--cyan);">v2.0.0</span>
+        </div>
+        <div id="railSyncMeta" style="font-size:11px;color:var(--text-muted);">Synced with Drive Hub</div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Sticky Top Header -->
+      <header class="top-header">
+        <div class="top-header-inner">
+          <div class="mobile-brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16L8 18h12"></path>
+                <circle cx="19" cy="6" r="1.5" fill="#22D3EE" stroke="none"></circle>
+              </svg>
+            </div>
+            <span class="mobile-brand-title">SUXEN</span>
+            <span class="version-chip mono">V2.0</span>
+          </div>
+
+          <div class="desktop-page-heading">
+            <h1 id="desktopPageTitle" class="desktop-page-title">Command Center</h1>
+            <span class="version-chip mono" id="desktopClock">LIVE</span>
+          </div>
+
+          <div class="header-actions">
+            <a id="headerDriveHubBtn" class="btn btn-hub btn-sm" href="#" target="_blank" rel="noopener noreferrer" title="Open SUXEN - AI Command Hub in Google Drive">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>Drive Hub</span>
+            </a>
+            <button type="button" id="headerAddProjectBtn" class="btn btn-primary btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>New</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- ==================== TAB 1: COMMAND ==================== -->
+        <section id="view-command" class="view-panel active">
+          <!-- KPI Telemetry Row -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Active Projects</div>
+              <div class="kpi-value mono" id="kpiActiveCount">0</div>
+              <div class="kpi-sub" id="kpiTotalSub">0 tracked total</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Avg Progress</div>
+              <div class="kpi-value mono" id="kpiAvgProgress">0%</div>
+              <div class="kpi-sub" id="kpiProgressSub">Across active builds</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Quickest Win</div>
+              <div class="kpi-value mono" id="kpiQuickestTime" style="color:var(--amber);">--</div>
+              <div class="kpi-sub" id="kpiQuickestProject">No active tasks</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">AI Handoffs</div>
+              <div class="kpi-value mono" id="kpiSyncCount" style="color:var(--cyan);">0</div>
+              <div class="kpi-sub" id="kpiLastSyncSub">Multi-AI synced</div>
+            </div>
+          </div>
+
+          <!-- Up Next Focus Banner -->
+          <div id="focusCard" class="focus-card">
+            <div class="focus-top">
+              <span class="focus-eyebrow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                UP NEXT · FOCUS TARGET
+              </span>
+              <span id="focusTimePill" class="pill pill-time mono">⏱ 5 min</span>
+            </div>
+            <div>
+              <h2 id="focusTitle" class="focus-title">Loading focus target...</h2>
+              <p id="focusAction" class="focus-action-text"></p>
+            </div>
+            <div class="focus-controls">
+              <button type="button" id="focusCopyPromptBtn" class="btn btn-primary btn-sm">Copy AI Kickoff Prompt</button>
+              <a id="focusOpenLinkBtn" class="btn btn-sm" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Open Project ↗</a>
+              <button type="button" id="focusCycleBtn" class="btn btn-sm">Next Target →</button>
+            </div>
+          </div>
+
+          <!-- Search + Filter Toolbar -->
+          <div class="toolbar">
+            <div class="search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="projectSearchInput" class="input" type="search" placeholder="Search projects, next steps, or AI notes..." />
+            </div>
+            <div class="chip-row" id="projectFilters">
+              <button type="button" class="filter-chip active" data-filter="all">All</button>
+              <button type="button" class="filter-chip" data-filter="Active">Active</button>
+              <button type="button" class="filter-chip" data-filter="3D Game">3D Games</button>
+              <button type="button" class="filter-chip" data-filter="Video">Video</button>
+              <button type="button" class="filter-chip" data-filter="System">System</button>
+              <button type="button" class="filter-chip" data-filter="Paused">Paused</button>
+              <button type="button" class="filter-chip" data-filter="Done">Done</button>
+            </div>
+          </div>
+
+          <!-- Projects Grid -->
+          <div id="projectsGrid" class="projects-grid"></div>
+        </section>
+
+        <!-- ==================== TAB 2: AI SYNC ==================== -->
+        <section id="view-sync" class="view-panel">
+          <!-- Multi-AI Sync Controls -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Multi-AI Sync Bridge</h2>
+                <p class="panel-subtitle">Move context between Gemini, ChatGPT, and Claude in one tap.</p>
+              </div>
+              <a id="syncDriveHubLink" class="btn btn-hub btn-sm" href="#" target="_blank" rel="noopener noreferrer">Open Drive Hub ↗</a>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="copySyncBriefBtn" class="btn btn-primary">Copy Full Sync Brief</button>
+              <button type="button" id="copyImportTemplateBtn" class="btn">Copy AI Output Rule</button>
+              <button type="button" id="toggleManualLogBtn" class="btn">+ Quick Manual Log</button>
+            </div>
+          </div>
+
+          <!-- Quick Manual Log (Collapsible) -->
+          <div id="manualLogCard" class="panel-card" style="display:none;">
+            <div class="panel-header">
+              <h2 class="panel-title">Quick Manual Handoff Log</h2>
+              <button type="button" id="closeManualLogBtn" class="btn btn-ghost btn-sm">Close</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-row-2">
+                <div>
+                  <label class="field-label" for="manualLogProject">Project</label>
+                  <select id="manualLogProject" class="select"></select>
+                </div>
+                <div>
+                  <label class="field-label" for="manualLogAI">AI / Author</label>
+                  <select id="manualLogAI" class="select">
+                    <option value="Gemini">Gemini</option>
+                    <option value="ChatGPT">ChatGPT</option>
+                    <option value="Claude">Claude</option>
+                    <option value="Joris">Joris</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="manualLogSummary">What changed?</label>
+                <textarea id="manualLogSummary" class="textarea" style="min-height:76px;" placeholder="E.g., Tested Prague Drive tilt steering on iPhone Safari — Vltava recovery works smoothly."></textarea>
+              </div>
+              <div>
+                <label class="field-label" for="manualLogNext">Next concrete step</label>
+                <input id="manualLogNext" class="input" type="text" placeholder="E.g., Add traffic cars and speed HUD (10 min)" />
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="button" id="saveManualLogBtn" class="btn btn-primary">Save Handoff Entry</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Smart Import Panel -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Smart Import AI Update</h2>
+                <p class="panel-subtitle">Paste a 6-line Smart Import block from Gemini, ChatGPT, or Claude to auto-update cards and logs.</p>
+              </div>
+              <button type="button" id="pasteExampleBtn" class="btn btn-ghost btn-sm">Load Example</button>
+            </div>
+            <textarea id="smartImportInput" class="textarea mono" style="font-size:13.5px;" placeholder="- Project: Spielberg-F1&#10;- AI: Claude&#10;- Status: Active&#10;- Progress: 80%&#10;- Summary: Verified V15 source and tightened rear mirror frame rate.&#10;- Next Step: Run 5-min tilt test on iPhone 15 Safari"></textarea>
+
+            <div id="importPreviewBox" class="import-preview">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <strong id="importMatchLabel" style="color:var(--cyan);">Parsed Preview</strong>
+                <span class="pill pill-cat" id="importActionBadge">Will update project</span>
+              </div>
+              <div id="importPreviewGrid" class="import-preview-grid"></div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap;">
+              <button type="button" id="clearImportBtn" class="btn btn-ghost btn-sm">Clear</button>
+              <button type="button" id="applySmartImportBtn" class="btn btn-primary">Apply Update to SUXEN</button>
+            </div>
+          </div>
+
+          <!-- Handoff Feed -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">AI Handoff Feed</h2>
+                <p class="panel-subtitle">Newest first · preserved chronological log</p>
+              </div>
+              <div class="chip-row" id="logAiFilters" style="margin:0;">
+                <button type="button" class="filter-chip active" data-ai="all">All</button>
+                <button type="button" class="filter-chip" data-ai="Gemini">Gemini</button>
+                <button type="button" class="filter-chip" data-ai="ChatGPT">ChatGPT</button>
+                <button type="button" class="filter-chip" data-ai="Claude">Claude</button>
+              </div>
+            </div>
+            <div id="handoffTimeline" class="timeline"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: INBOX ==================== -->
+        <section id="view-inbox" class="view-panel">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Fast Capture Inbox</h2>
+                <p class="panel-subtitle">Drop ideas in 3 seconds from iPhone, then promote the best ones into full projects.</p>
+              </div>
+            </div>
+            <form id="inboxForm" class="inbox-form">
+              <input id="inboxInput" class="input" type="text" placeholder="Drop a car edit idea, game feature, or AI task..." autocomplete="off" />
+              <div class="inbox-row">
+                <select id="inboxTag" class="select" style="flex:1;min-width:140px;">
+                  <option value="Idea">Idea</option>
+                  <option value="Game Feature">Game Feature</option>
+                  <option value="Video Hook">Video Hook</option>
+                  <option value="AI Task">AI Task</option>
+                  <option value="Bug / Fix">Bug / Fix</option>
+                </select>
+                <button type="submit" class="btn btn-primary" style="min-width:120px;">Drop Idea</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">Captured Items <span id="inboxHeaderCount" class="version-chip mono">0</span></h2>
+              <button type="button" id="clearDoneInboxBtn" class="btn btn-ghost btn-sm">Clear Completed</button>
+            </div>
+            <div id="inboxList" class="inbox-list"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: SYSTEM ==================== -->
+        <section id="view-system" class="view-panel">
+          <!-- One-Tap Launchpad -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">One-Tap Launchpad</h2>
+                <p class="panel-subtitle">Direct jumps to your Drive brain, GitHub repos, live builds, and AI tools.</p>
+              </div>
+              <button type="button" id="addLauncherBtn" class="btn btn-sm">+ Add Link</button>
+            </div>
+            <div id="launcherGrid" class="launcher-grid"></div>
+          </div>
+
+          <div class="two-col-grid">
+            <!-- Visual Progress Telemetry -->
+            <div class="panel-card">
+              <div class="panel-header">
+                <h2 class="panel-title">Build Progress Telemetry</h2>
+              </div>
+              <div id="telemetryBars" class="stats-bars"></div>
+            </div>
+
+            <!-- App Version & Self-Update Card -->
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Web App & Auto-Update</h2>
+                  <p class="panel-subtitle">Same Home Screen icon updates automatically via GitHub Pages.</p>
+                </div>
+                <span class="version-chip mono">v2.0.0</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--text-secondary);">
+                <div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(7,10,16,0.55);border-radius:8px;border:1px solid var(--border);">
+                  <span>Mode</span>
+                  <strong id="appModeReadout" style="color:#FFFFFF;">Browser</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(7,10,16,0.55);border-radius:8px;border:1px solid var(--border);">
+                  <span>Build Date</span>
+                  <strong class="mono" style="color:#FFFFFF;">2026-12-30</strong>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
+                  <button type="button" id="checkUpdateBtn" class="btn btn-primary btn-sm">Check for Update</button>
+                  <button type="button" id="forceRefreshBtn" class="btn btn-sm">Force Reload</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- iPhone + PC Sync & Backup -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">iPhone ↔ PC Sync & Backup</h2>
+                <p class="panel-subtitle">All edits auto-save locally. Use Sync Code or JSON to mirror between iPhone 15 and Windows PC.</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+              <button type="button" id="copySyncCodeBtn" class="btn btn-primary btn-sm">Copy Sync Code</button>
+              <button type="button" id="pasteSyncCodeBtn" class="btn btn-sm">Import Sync Code</button>
+              <button type="button" id="exportJsonBtn" class="btn btn-sm">Download JSON Backup</button>
+              <button type="button" id="importJsonTriggerBtn" class="btn btn-sm">Restore JSON File</button>
+              <input type="file" id="importJsonFileInput" accept=".json,application/json" style="display:none;" />
+            </div>
+
+            <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border);">
+              <div style="flex:1;min-width:220px;">
+                <label class="field-label" for="driveHubUrlInput">SUXEN Drive Hub URL</label>
+                <input id="driveHubUrlInput" class="input" type="url" />
+              </div>
+              <button type="button" id="saveDriveUrlBtn" class="btn btn-sm">Save Link</button>
+              <button type="button" id="resetDefaultsBtn" class="btn btn-danger btn-sm">Reset to Defaults</button>
+            </div>
+          </div>
+
+          <!-- Permanent Web App Setup Guide -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Permanent iPhone Web App Setup (~2 min)</h2>
+                <p class="panel-subtitle">Host once on GitHub Pages so future SUXEN updates appear automatically on your Home Screen icon.</p>
+              </div>
+            </div>
+            <div class="guide-steps">
+              <div class="guide-step">
+                <span class="step-num">1</span>
+                <div>Create a GitHub repo named <strong class="mono" style="color:#fff;">suxen</strong> (under <span class="mono">5274zpwnkr-dot</span>) and upload this <strong class="mono" style="color:#fff;">index.html</strong> file.</div>
+              </div>
+              <div class="guide-step">
+                <span class="step-num">2</span>
+                <div>In repo <strong style="color:#fff;">Settings → Pages</strong>, set Source to <strong style="color:#fff;">Deploy from a branch → main / (root)</strong>. Your live app appears at <span class="mono" style="color:var(--cyan);">5274zpwnkr-dot.github.io/suxen/</span>.</div>
+              </div>
+              <div class="guide-step">
+                <span class="step-num">3</span>
+                <div>Open that link in <strong style="color:#fff;">iPhone Safari</strong> → tap <strong style="color:#fff;">Share → Add to Home Screen</strong>. Whenever we upgrade SUXEN later, replace <span class="mono">index.html</span> in GitHub and your icon updates itself automatically.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button type="button" class="tab-btn active" data-tab="command">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      <span>Command</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="sync">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+      <span>AI Sync</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="inbox">
+      <span class="tab-dot-badge mono empty" id="mobileInboxBadge">0</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+      <span>Inbox</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="system">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>System</span>
+    </button>
+  </nav>
+
+  <!-- Project Editor Modal -->
+  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="projectModalTitle" class="modal-title">Edit Project</h2>
+        <button type="button" id="closeProjectModalBtn" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <form id="projectForm" class="form-grid">
+        <input type="hidden" id="editProjectId" />
+        <div>
+          <label class="field-label" for="editName">Project Name</label>
+          <input id="editName" class="input" type="text" required placeholder="E.g., Spielberg-F1" />
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="editCategory">Category</label>
+            <select id="editCategory" class="select">
+              <option value="3D Game">3D Game</option>
+              <option value="Video">Video</option>
+              <option value="System">System</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="editStatus">Status</label>
+            <select id="editStatus" class="select">
+              <option value="Active">Active</option>
+              <option value="Paused">Paused</option>
+              <option value="Blocked">Blocked</option>
+              <option value="Done">Done</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="editStage">Version / Stage</label>
+            <input id="editStage" class="input" type="text" placeholder="E.g., V15 → V16 planned" />
+          </div>
+          <div>
+            <label class="field-label" for="editPriority">Priority</label>
+            <select id="editPriority" class="select">
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="editProgress">Progress (<span id="editProgressReadout" class="mono">50%</span>)</label>
+            <input id="editProgress" type="range" min="0" max="100" step="5" value="50" style="width:100%;accent-color:#22D3EE;margin-top:8px;" />
+          </div>
+          <div>
+            <label class="field-label" for="editEstTime">Next Step Time Est.</label>
+            <input id="editEstTime" class="input" type="text" placeholder="E.g., 5–10 min" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="editAis">Connected AIs (comma-separated)</label>
+          <input id="editAis" class="input" type="text" placeholder="Gemini, ChatGPT, Claude" />
+        </div>
+        <div>
+          <label class="field-label" for="editNextStep">Next Concrete Action</label>
+          <textarea id="editNextStep" class="textarea" style="min-height:70px;" placeholder="Single clear next action to do when you open this project..."></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="editNotes">Specs & Constraints</label>
+          <textarea id="editNotes" class="textarea" style="min-height:76px;" placeholder="Key technical constraints, version notes, or rules..."></textarea>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="editLink1Label">Link 1 Label</label>
+            <input id="editLink1Label" class="input" type="text" placeholder="E.g., GitHub Repo" />
+          </div>
+          <div>
+            <label class="field-label" for="editLink1Url">Link 1 URL</label>
+            <input id="editLink1Url" class="input" type="url" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="editLink2Label">Link 2 Label (optional)</label>
+            <input id="editLink2Label" class="input" type="text" placeholder="E.g., Play Live" />
+          </div>
+          <div>
+            <label class="field-label" for="editLink2Url">Link 2 URL (optional)</label>
+            <input id="editLink2Url" class="input" type="url" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="deleteProjectBtn" class="btn btn-danger btn-sm">Delete</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="cancelProjectModalBtn" class="btn btn-sm">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm">Save Project</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Launcher Modal -->
+  <div id="launcherModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="launcherModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="launcherModalTitle" class="modal-title">Add Quick Launcher</h2>
+        <button type="button" id="closeLauncherModalBtn" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <form id="launcherForm" class="form-grid">
+        <div>
+          <label class="field-label" for="launcherNameInput">Label</label>
+          <input id="launcherNameInput" class="input" type="text" required placeholder="E.g., ChatGPT, Claude, TikTok" />
+        </div>
+        <div>
+          <label class="field-label" for="launcherSubInput">Short Description</label>
+          <input id="launcherSubInput" class="input" type="text" placeholder="E.g., Open AI chat" />
+        </div>
+        <div>
+          <label class="field-label" for="launcherUrlInput">URL</label>
+          <input id="launcherUrlInput" class="input" type="url" required placeholder="https://..." />
+        </div>
+        <div class="modal-footer">
+          <span></span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="cancelLauncherModalBtn" class="btn btn-sm">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm">Add Launcher</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sync Code Modal -->
+  <div id="syncCodeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="syncCodeModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="syncCodeModalTitle" class="modal-title">Import Sync Code</h2>
+        <button type="button" id="closeSyncCodeModalBtn" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <div class="form-grid">
+        <p style="margin:0;font-size:13px;color:var(--text-secondary);">Paste the Sync Code copied from your iPhone or Windows PC to load the exact same state.</p>
+        <textarea id="syncCodeTextarea" class="textarea mono" style="font-size:12px;min-height:130px;" placeholder="Paste SUXEN sync code here..."></textarea>
+        <div class="modal-footer">
+          <span></span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="cancelSyncCodeBtn" class="btn btn-sm">Cancel</button>
+            <button type="button" id="confirmSyncCodeBtn" class="btn btn-primary btn-sm">Import State</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const APP_VERSION = "2.0.0";
+      const STORAGE_KEY = "suxen_command_state_v2";
+      const DEFAULT_DRIVE_URL = "https://docs.google.com/document/d/1Eb2SMllh6mw5DU9A1ax7lZfbG8cyMYW5SGGtet5bqc8/edit";
+
+      const DEFAULT_STATE = {
+        schemaVersion: 2,
+        driveHubUrl: DEFAULT_DRIVE_URL,
+        focusIndex: 0,
+        projects: [
+          {
+            id: "spielberg-f1",
+            name: "Spielberg-F1",
+            category: "3D Game",
+            status: "Active",
+            priority: "High",
+            stage: "V15 → V16 Planned (Three.js r128)",
+            progress: 75,
+            estTime: "5–10 min",
+            ais: ["Gemini", "ChatGPT", "Claude"],
+            nextStep: "Identify latest playable HTML build and test race start, tilt steering, rear mirror & 60 FPS before V16 graphics pass.",
+            notes: "Start from latest HTML in 5274zpwnkr-dot/Spielberg-F1. Visuals: liveries, car proportions, cockpit wheel/hands, ground contact, smooth mirror. Racing: unified AI/guide apex line, 0–100 difficulty, subtle sparks, tyre wear, 1 AI pit stop. Keep Three.js r128, embedded audio, /duel, 2D fallback, 3 cameras, 4 mobile steering modes. Target 60 FPS. No ERS or damage.",
+            links: [
+              { label: "GitHub Repo", url: "https://github.com/5274zpwnkr-dot/Spielberg-F1", type: "repo" }
+            ],
+            updatedAt: "2026-12-29"
+          },
+          {
+            id: "prague-drive",
+            name: "Prague Drive (Open Prague)",
+            category: "3D Game",
+            status: "Active",
+            priority: "High",
+            stage: "Update 1 · 3D Free Driving",
+            progress: 35,
+            estTime: "5 min",
+            ais: ["ChatGPT"],
+            nextStep: "Test proportional steering, saved TC/ABS toggles, and Vltava river road recovery on iPhone 15 Safari.",
+            notes: "Open-world 3D free driving in Prague targeting iPhone Safari landscape. README documents proportional steering, saved TC & ABS settings, and automatic road recovery after entering the Vltava. Progress % pending your first live test.",
+            links: [
+              { label: "Play Live", url: "https://5274zpwnkr-dot.github.io/open-wrld-game-prague/", type: "play" },
+              { label: "GitHub Repo", url: "https://github.com/5274zpwnkr-dot/open-wrld-game-prague", type: "repo" }
+            ],
+            updatedAt: "2026-12-29"
+          },
+          {
+            id: "autobahn-tiktok",
+            name: "Autobahn TikTok Edits",
+            category: "Video",
+            status: "Active",
+            priority: "Medium",
+            stage: "9:16 German Performance Car Series",
+            progress: 60,
+            estTime: "5 min",
+            ais: ["Gemini", "ChatGPT"],
+            nextStep: "Confirm the next car and opening hook shot for the escalation edit (keep earlier RS6 V4 paused).",
+            notes: "Keep strictly separate from Astra and Spielberg-F1. Phone-first 9:16 framing: open with strongest hook, large numbers, short labels, full-quality export only. Also set up clean public read-only repo sharing if needed.",
+            links: [
+              { label: "GitHub Repo", url: "https://github.com/5274zpwnkr-dot/es-ist-sommer-2010", type: "repo" }
+            ],
+            updatedAt: "2026-12-29"
+          },
+          {
+            id: "astra-video",
+            name: "Astra",
+            category: "Video",
+            status: "Active",
+            priority: "Medium",
+            stage: "V6 Exported (ASML Chipmaking Cut)",
+            progress: 85,
+            estTime: "2 min",
+            ais: ["ChatGPT"],
+            nextStep: "Review the last 5 seconds of Astra-V6.mp4 (ASML chipmaking shot) against brief before publishing.",
+            notes: "Separate video project from Autobahn series. V1 hit 524 views and 8 likes in 16 hours. V5 focused on GPT. V6 replaced the robotic arm ending with 5 seconds of detailed ASML chipmaking imagery (stored in ChatGPT Library as Astra-V6.mp4).",
+            links: [],
+            updatedAt: "2026-12-29"
+          },
+          {
+            id: "suxen-hub",
+            name: "SUXEN Command Center",
+            category: "System",
+            status: "Active",
+            priority: "High",
+            stage: "V2.0 Web App + Drive AI Hub",
+            progress: 65,
+            estTime: "3 min",
+            ais: ["Gemini", "ChatGPT", "Claude"],
+            nextStep: "Upload index.html to GitHub Pages, add to iPhone Home Screen, and verify Claude reading the Drive Hub.",
+            notes: "Replaces NEXUS and Apple Freeform. Single-file PWA synced with SUXEN - AI Command Hub in Google Drive. ChatGPT verified reading the live hub; Claude read-check still pending.",
+            links: [
+              { label: "Drive AI Hub", url: DEFAULT_DRIVE_URL, type: "drive" }
+            ],
+            updatedAt: "2026-12-30"
+          }
+        ],
+        logs: [
+          {
+            id: "log-2026-12-30-gemini",
+            ai: "Gemini",
+            date: "2026-12-30",
+            project: "SUXEN Command Center",
+            summary: "Built SUXEN V2.0 standalone iPhone & PC web app with 5 synced projects, Focus Target banner, Smart Import live preview parser, One-Tap Launchpad, Sync Code backup, and automatic GitHub Pages update detection.",
+            nextStep: "Upload index.html to GitHub Pages and Add to iPhone Home Screen (2–3 min)."
+          },
+          {
+            id: "log-2026-12-29-chatgpt-prague",
+            ai: "ChatGPT",
+            date: "2026-12-29",
+            project: "Prague Drive (Open Prague)",
+            summary: "Documented Update 1 for iPhone Safari landscape: proportional steering, saved TC and ABS settings, and road recovery after entering the Vltava.",
+            nextStep: "Test steering and road recovery on iPhone Safari (5 min)."
+          },
+          {
+            id: "log-2026-12-29-chatgpt-multi",
+            ai: "ChatGPT",
+            date: "2026-12-29",
+            project: "Spielberg-F1 & Video Projects",
+            summary: "Verified live Drive Hub (Spielberg-F1 75%). Logged V16 graphics + racing priorities, kept Autobahn RS6 V4 paused, and recorded Astra-V6.mp4 export with 5s ASML chipmaking ending.",
+            nextStep: "Verify Claude reads Drive Hub (5 min) and review final 5s of Astra-V6.mp4 (2 min)."
+          },
+          {
+            id: "log-2026-12-29-gemini-v1",
+            ai: "Gemini",
+            date: "2026-12-29",
+            project: "SUXEN Command Center",
+            summary: "Created SUXEN V1.0 and set up the brand-new SUXEN - AI Command Hub Google Doc as the central multi-AI brain replacing NEXUS and Apple Freeform.",
+            nextStep: "Connect ChatGPT and Claude to SUXEN - AI Command Hub."
+          }
+        ],
+        inbox: [],
+        launchers: [
+          { id: "l-drive", name: "SUXEN Drive Hub", sub: "Shared multi-AI Google Doc", url: DEFAULT_DRIVE_URL, accent: "cyan" },
+          { id: "l-gh", name: "GitHub Profile", sub: "5274zpwnkr-dot repositories", url: "https://github.com/5274zpwnkr-dot", accent: "default" },
+          { id: "l-prague", name: "Play Prague Drive", sub: "Live 3D game on GitHub Pages", url: "https://5274zpwnkr-dot.github.io/open-wrld-game-prague/", accent: "green" },
+          { id: "l-f1", name: "Spielberg-F1 Repo", sub: "Three.js Red Bull Ring builds", url: "https://github.com/5274zpwnkr-dot/Spielberg-F1", accent: "red" },
+          { id: "l-auto", name: "Autobahn Series Repo", sub: "es-ist-sommer-2010", url: "https://github.com/5274zpwnkr-dot/es-ist-sommer-2010", accent: "amber" },
+          { id: "l-gemini", name: "Gemini", sub: "Open Gemini AI", url: "https://gemini.google.com/", accent: "blue" },
+          { id: "l-chatgpt", name: "ChatGPT", sub: "Open ChatGPT", url: "https://chatgpt.com/", accent: "green" },
+          { id: "l-claude", name: "Claude", sub: "Open Claude", url: "https://claude.ai/", accent: "amber" }
+        ]
+      };
+
+      // State & UI Filters
+      let state = loadState();
+      let currentTab = "command";
+      let projectFilter = "all";
+      let projectSearch = "";
+      let logAiFilter = "all";
+      let expandedNotes = new Set();
+
+      // DOM Helper
+      const $ = (id) => document.getElementById(id);
+
+      function clone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function todayISO() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return clone(DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.projects)) return clone(DEFAULT_STATE);
+          return {
+            schemaVersion: 2,
+            driveHubUrl: parsed.driveHubUrl || DEFAULT_DRIVE_URL,
+            focusIndex: Number.isFinite(parsed.focusIndex) ? parsed.focusIndex : 0,
+            projects: parsed.projects,
+            logs: Array.isArray(parsed.logs) ? parsed.logs : clone(DEFAULT_STATE.logs),
+            inbox: Array.isArray(parsed.inbox) ? parsed.inbox : [],
+            launchers: Array.isArray(parsed.launchers) && parsed.launchers.length ? parsed.launchers : clone(DEFAULT_STATE.launchers)
+          };
+        } catch (err) {
+          console.warn("SUXEN state reset due to parse error:", err);
+          return clone(DEFAULT_STATE);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast("Storage full — export JSON backup in System.");
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function parseMinutes(est) {
+        if (!est) return 999;
+        const m = String(est).match(/(\d+)/);
+        return m ? parseInt(m[1], 10) : 999;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      async function copyText(text, successMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast(successMsg || "Copied to clipboard");
+        } catch (e) {
+          showToast("Copy blocked — select and copy manually");
+        }
+      }
+
+      // Generate crisp PNG Apple Touch Icon & Web Manifest dynamically so single-file PWA works natively on iPhone + PC
+      function setupPwaAssets() {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = 512;
+          canvas.height = 512;
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            ctx.fillStyle = "#070A10";
+            ctx.fillRect(0, 0, 512, 512);
+
+            const grad = ctx.createLinearGradient(0, 0, 512, 512);
+            grad.addColorStop(0, "#22D3EE");
+            grad.addColorStop(1, "#3B82F6");
+
+            // Subtle radial glow
+            const glow = ctx.createRadialGradient(256, 256, 20, 256, 256, 240);
+            glow.addColorStop(0, "rgba(34,211,238,0.22)");
+            glow.addColorStop(1, "rgba(7,10,16,0)");
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, 512, 512);
+
+            // Outer frame
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 14;
+            ctx.beginPath();
+            ctx.roundRect(42, 42, 428, 428, 92);
+            ctx.stroke();
+
+            // Bold S/Z telemetry glyph
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 42;
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.beginPath();
+            ctx.moveTo(150, 170);
+            ctx.lineTo(362, 170);
+            ctx.lineTo(150, 342);
+            ctx.lineTo(362, 342);
+            ctx.stroke();
+
+            // Telemetry dot
+            ctx.fillStyle = "#22D3EE";
+            ctx.beginPath();
+            ctx.arc(366, 152, 22, 0, Math.PI * 2);
+            ctx.fill();
+
+            const pngUrl = canvas.toDataURL("image/png");
+            const touchLink = $("appleTouchIcon");
+            if (touchLink) touchLink.href = pngUrl;
+
+            const manifest = {
+              name: "SUXEN Command Center",
+              short_name: "SUXEN",
+              start_url: ".",
+              display: "standalone",
+              background_color: "#070A10",
+              theme_color: "#070A10",
+              icons: [{ src: pngUrl, sizes: "512x512", type: "image/png" }]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+            const manifestLink = document.createElement("link");
+            manifestLink.rel = "manifest";
+            manifestLink.href = URL.createObjectURL(blob);
+            document.head.appendChild(manifestLink);
+          }
+        } catch (e) {
+          // Graceful fallback to inline SVG favicon
+        }
+      }
+
+      // Live Update Checker (works automatically once hosted on GitHub Pages HTTPS)
+      async function checkForRemoteUpdate(manualTrigger) {
+        if (!location.protocol.startsWith("http")) {
+          if (manualTrigger) showToast("Host index.html on GitHub Pages to enable live updates");
+          return;
+        }
+        try {
+          const url = location.href.split("#")[0].split("?")[0] + "?vcheck=" + Date.now();
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw new Error("Fetch failed");
+          const html = await res.text();
+          const match = html.match(/<meta\s+name=["']suxen-version["']\s+content=["']([^"']+)["']/i);
+          const buildMatch = html.match(/<meta\s+name=["']suxen-build["']\s+content=["']([^"']+)["']/i);
+          const remoteVer = match ? match[1] : null;
+          const remoteBuild = buildMatch ? buildMatch[1] : "";
+          const localBuild = document.querySelector('meta[name="suxen-build"]')?.content || "";
+
+          if (remoteVer && (remoteVer !== APP_VERSION || (remoteBuild && remoteBuild !== localBuild))) {
+            $("updateBannerText").textContent = `SUXEN v${remoteVer} is live — tap to update`;
+            $("updateBanner").classList.add("show");
+            if (manualTrigger) showToast(`Update v${remoteVer} found!`);
+          } else if (manualTrigger) {
+            showToast(`SUXEN v${APP_VERSION} is up to date`);
+          }
+        } catch (err) {
+          if (manualTrigger) showToast("Could not check remote version (offline or local file)");
+        }
+      }
+
+      // Tab Navigation
+      const TAB_TITLES = {
+        command: "Command Center",
+        sync: "AI Sync Bridge",
+        inbox: "Fast Capture Inbox",
+        system: "System & Launchpad"
+      };
+
+      function switchTab(tabName) {
+        if (!TAB_TITLES[tabName]) return;
+        currentTab = tabName;
+        document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
+        const target = $(`view-${tabName}`);
+        if (target) target.classList.add("active");
+
+        document.querySelectorAll("[data-tab]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+
+        $("desktopPageTitle").textContent = TAB_TITLES[tabName];
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // AI Badge Helper
+      function aiPillClass(ai) {
+        const low = String(ai).toLowerCase();
+        if (low.includes("gemini")) return "pill-ai-gemini";
+        if (low.includes("chatgpt") || low.includes("gpt")) return "pill-ai-chatgpt";
+        if (low.includes("claude")) return "pill-ai-claude";
+        return "pill-cat";
+      }
+
+      function statusPillClass(status) {
+        const low = String(status).toLowerCase();
+        if (low === "active") return "pill-status-active";
+        if (low === "paused") return "pill-status-paused";
+        if (low === "blocked") return "pill-status-blocked";
+        return "pill-status-done";
+      }
+
+      function cycleStatus(current) {
+        const order = ["Active", "Paused", "Blocked", "Done"];
+        const idx = order.indexOf(current);
+        return order[(idx + 1) % order.length];
+      }
+
+      // Sync Drive URL across all buttons
+      function syncDriveLinks() {
+        const url = state.driveHubUrl || DEFAULT_DRIVE_URL;
+        ["headerDriveHubBtn", "railDriveHubLink", "syncDriveHubLink"].forEach((id) => {
+          const el = $(id);
+          if (el) el.href = url;
+        });
+        const input = $("driveHubUrlInput");
+        if (input) input.value = url;
+
+        // Keep SUXEN Drive Hub launcher synced too
+        const driveLauncher = state.launchers.find((l) => l.id === "l-drive");
+        if (driveLauncher) driveLauncher.url = url;
+      }
+
+      // Render KPIs + Focus Card
+      function renderTelemetryAndFocus() {
+        const activeProjects = state.projects.filter((p) => p.status === "Active");
+        $("kpiActiveCount").textContent = String(activeProjects.length);
+        $("kpiTotalSub").textContent = `${state.projects.length} tracked total`;
+
+        const avg = activeProjects.length
+          ? Math.round(activeProjects.reduce((acc, p) => acc + (Number(p.progress) || 0), 0) / activeProjects.length)
+          : 0;
+        $("kpiAvgProgress").textContent = `${avg}%`;
+        $("kpiProgressSub").textContent = activeProjects.length ? `Across ${activeProjects.length} active builds` : "No active builds";
+
+        // Quickest Win
+        const sortedByTime = [...activeProjects].sort((a, b) => parseMinutes(a.estTime) - parseMinutes(b.estTime));
+        if (sortedByTime.length) {
+          $("kpiQuickestTime").textContent = sortedByTime[0].estTime || "5 min";
+          $("kpiQuickestProject").textContent = sortedByTime[0].name;
+        } else {
+          $("kpiQuickestTime").textContent = "--";
+          $("kpiQuickestProject").textContent = "All clear";
+        }
+
+        $("kpiSyncCount").textContent = String(state.logs.length);
+        $("kpiLastSyncSub").textContent = state.logs[0] ? `Last: ${state.logs[0].ai} · ${state.logs[0].date}` : "No handoffs yet";
+
+        // Sidebar & Mobile Badges
+        $("railProjectCount").textContent = String(state.projects.length);
+        $("railLogCount").textContent = String(state.logs.length);
+        const openInbox = state.inbox.filter((i) => !i.done).length;
+        ["railInboxCount", "mobileInboxBadge"].forEach((id) => {
+          const el = $(id);
+          if (!el) return;
+          el.textContent = String(openInbox);
+          el.classList.toggle("empty", openInbox === 0);
+        });
+        $("inboxHeaderCount").textContent = String(openInbox);
+
+        // Focus Card
+        const focusPool = activeProjects.length ? activeProjects : state.projects;
+        if (!focusPool.length) {
+          $("focusTitle").textContent = "No projects yet";
+          $("focusAction").textContent = "Tap + New in the top bar to create your first project.";
+          $("focusTimePill").textContent = "⏱ 1 min";
+          $("focusOpenLinkBtn").style.display = "none";
+          return;
+        }
+        const safeIdx = ((state.focusIndex % focusPool.length) + focusPool.length) % focusPool.length;
+        const focusProj = focusPool[safeIdx];
+        $("focusTitle").textContent = `${focusProj.name} · ${focusProj.progress}%`;
+        $("focusAction").textContent = focusProj.nextStep || "Define the next concrete action.";
+        $("focusTimePill").textContent = `⏱ ${focusProj.estTime || "5 min"}`;
+        $("focusCopyPromptBtn").dataset.projectId = focusProj.id;
+
+        const firstLink = focusProj.links && focusProj.links[0];
+        if (firstLink && firstLink.url) {
+          $("focusOpenLinkBtn").href = firstLink.url;
+          $("focusOpenLinkBtn").textContent = `${firstLink.label} ↗`;
+          $("focusOpenLinkBtn").style.display = "inline-flex";
+        } else {
+          $("focusOpenLinkBtn").style.display = "none";
+        }
+      }
+
+      // Render Projects Grid
+      function renderProjects() {
+        const grid = $("projectsGrid");
+        const q = projectSearch.trim().toLowerCase();
+
+        const filtered = state.projects.filter((p) => {
+          if (projectFilter !== "all") {
+            const matchStatus = p.status === projectFilter;
+            const matchCat = p.category === projectFilter;
+            if (!matchStatus && !matchCat) return false;
+          }
+          if (q) {
+            const hay = `${p.name} ${p.stage} ${p.nextStep} ${p.notes} ${(p.ais || []).join(" ")}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="empty-state">No projects match this filter. Try switching to <strong>All</strong> or tap <strong>+ New</strong>.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((p) => {
+          const isExpanded = expandedNotes.has(p.id);
+          const aiBadges = (p.ais || []).map((ai) => `<span class="pill ${aiPillClass(ai)}">${escapeHtml(ai)}</span>`).join("");
+          const linksHtml = (p.links || []).filter((l) => l.url).map((l) => {
+            const isPlay = l.type === "play" || /play/i.test(l.label);
+            return `<a class="ext-link ${isPlay ? "play-link" : ""}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${isPlay ? "▶" : "↗"} ${escapeHtml(l.label)}</a>`;
+          }).join("");
+
+          const pct = Math.max(0, Math.min(100, Number(p.progress) || 0));
+
+          return `
+            <article class="project-card ${p.priority === "High" ? "priority-high" : ""} ${p.status === "Done" ? "status-done" : ""}" data-id="${escapeHtml(p.id)}">
+              <div class="card-top">
+                <div class="card-meta-badges">
+                  <button type="button" class="pill ${statusPillClass(p.status)}" data-action="cycle-status" data-id="${escapeHtml(p.id)}" title="Tap to change status">● ${escapeHtml(p.status)}</button>
+                  <span class="pill pill-cat">${escapeHtml(p.category || "Project")}</span>
+                  ${aiBadges}
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="edit-project" data-id="${escapeHtml(p.id)}" title="Edit project">Edit</button>
+              </div>
+
+              <div class="card-title-row">
+                <h3 class="card-title">${escapeHtml(p.name)}</h3>
+                <div class="card-stage">${escapeHtml(p.stage || "In progress")}</div>
+              </div>
+
+              <div class="progress-block">
+                <div class="progress-head">
+                  <span class="progress-pct mono">${pct}%</span>
+                  <div class="nudge-group">
+                    <button type="button" class="nudge-btn mono" data-action="nudge" data-delta="-5" data-id="${escapeHtml(p.id)}">-5%</button>
+                    <button type="button" class="nudge-btn mono" data-action="nudge" data-delta="5" data-id="${escapeHtml(p.id)}">+5%</button>
+                  </div>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill ${pct >= 75 ? "high" : ""}" style="width:${pct}%"></div>
+                </div>
+              </div>
+
+              <div class="next-box">
+                <div class="next-box-head">
+                  <span class="next-label">Next Action</span>
+                  ${p.estTime ? `<span class="pill pill-time mono">⏱ ${escapeHtml(p.estTime)}</span>` : ""}
+                </div>
+                <p class="next-text">${escapeHtml(p.nextStep || "No next step set.")}</p>
+              </div>
+
+              ${p.notes ? `
+                <button type="button" class="notes-toggle" data-action="toggle-notes" data-id="${escapeHtml(p.id)}">
+                  <span>${isExpanded ? "▾ Hide specs & constraints" : "▸ Show specs & constraints"}</span>
+                </button>
+                <div class="notes-body ${isExpanded ? "open" : ""}">${escapeHtml(p.notes)}</div>
+              ` : ""}
+
+              <div class="card-footer">
+                <div class="card-links">${linksHtml}</div>
+                <div class="card-utils">
+                  <button type="button" class="btn btn-sm" data-action="copy-project-prompt" data-id="${escapeHtml(p.id)}">Copy AI Prompt</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // Render Handoff Logs & Manual Project Dropdown
+      function renderLogs() {
+        const select = $("manualLogProject");
+        if (select) {
+          select.innerHTML = state.projects
+            .map((p) => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`)
+            .join("") + `<option value="General / Multi-Project">General / Multi-Project</option>`;
+        }
+
+        const timeline = $("handoffTimeline");
+        const filtered = state.logs.filter((l) => logAiFilter === "all" || l.ai.toLowerCase() === logAiFilter.toLowerCase());
+
+        if (!filtered.length) {
+          timeline.innerHTML = `<div class="empty-state">No handoff logs for this filter yet.</div>`;
+          return;
+        }
+
+        timeline.innerHTML = filtered.map((l) => `
+          <div class="log-item">
+            <div class="log-head">
+              <div class="log-meta">
+                <span class="pill ${aiPillClass(l.ai)}">${escapeHtml(l.ai)}</span>
+                <strong style="font-size:14px;color:#fff;">${escapeHtml(l.project)}</strong>
+                <span class="log-date mono">${escapeHtml(l.date)}</span>
+              </div>
+              <div style="display:flex;gap:4px;">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="copy-log" data-id="${escapeHtml(l.id)}">Copy</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="delete-log" data-id="${escapeHtml(l.id)}" title="Delete entry">✕</button>
+              </div>
+            </div>
+            <p class="log-summary">${escapeHtml(l.summary)}</p>
+            ${l.nextStep ? `<div class="log-next"><strong>Next:</strong> ${escapeHtml(l.nextStep)}</div>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Render Inbox
+      function renderInbox() {
+        const list = $("inboxList");
+        if (!state.inbox.length) {
+          list.innerHTML = `<div class="empty-state">Inbox is clear. Drop a quick car edit idea, F1 feature, or task above.</div>`;
+          return;
+        }
+
+        list.innerHTML = state.inbox.map((item) => `
+          <div class="inbox-item ${item.done ? "done" : ""}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="pill pill-cat">${escapeHtml(item.tag)}</span>
+              <span class="mono" style="font-size:11px;color:var(--text-muted);">${escapeHtml(item.date)}</span>
+            </div>
+            <p class="inbox-text">${escapeHtml(item.text)}</p>
+            <div class="inbox-actions">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" data-action="promote-inbox" data-id="${escapeHtml(item.id)}">→ Project</button>
+                <button type="button" class="btn btn-sm" data-action="copy-inbox" data-id="${escapeHtml(item.id)}">Copy</button>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-sm" data-action="toggle-inbox" data-id="${escapeHtml(item.id)}">${item.done ? "Undo" : "✓ Done"}</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="delete-inbox" data-id="${escapeHtml(item.id)}">✕</button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // Render System Launchpad & Telemetry
+      function renderSystem() {
+        const grid = $("launcherGrid");
+        grid.innerHTML = state.launchers.map((l) => `
+          <div class="launcher-tile">
+            <div class="launcher-tile-top">
+              <a class="launcher-name" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" style="flex:1;">${escapeHtml(l.name)} ↗</a>
+              ${l.id !== "l-drive" ? `<button type="button" class="btn btn-ghost btn-sm" style="padding:2px 6px;min-height:24px;" data-action="delete-launcher" data-id="${escapeHtml(l.id)}" title="Remove launcher">✕</button>` : ""}
+            </div>
+            <a class="launcher-sub" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.sub || l.url)}</a>
+          </div>
+        `).join("");
+
+        const bars = $("telemetryBars");
+        bars.innerHTML = state.projects.map((p) => {
+          const pct = Math.max(0, Math.min(100, Number(p.progress) || 0));
+          return `
+            <div class="stat-bar-row">
+              <div class="stat-bar-label">
+                <span>${escapeHtml(p.name)}</span>
+                <span class="mono" style="color:var(--cyan);">${pct}%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${pct >= 75 ? "high" : ""}" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+        const isHosted = location.protocol.startsWith("http");
+        $("appModeReadout").textContent = isStandalone ? "Installed Web App" : (isHosted ? "Web Browser (HTTPS)" : "Local HTML File");
+      }
+
+      function renderAll() {
+        syncDriveLinks();
+        renderTelemetryAndFocus();
+        renderProjects();
+        renderLogs();
+        renderInbox();
+        renderSystem();
+      }
+
+      // Build Copy-Ready Sync Briefs
+      function buildFullSyncBrief() {
+        const lines = [
+          `Sync SUXEN (${todayISO()})`,
+          `Drive Hub: ${state.driveHubUrl}`,
+          ``,
+          `=== ACTIVE PROJECTS ===`
+        ];
+        state.projects.forEach((p) => {
+          lines.push(`• ${p.name} | ${p.status} | ${p.progress}% | ${p.stage}`);
+          lines.push(`  Next (${p.estTime || "5 min"}): ${p.nextStep}`);
+        });
+        if (state.logs.length) {
+          lines.push(``, `=== LATEST AI HANDOFFS ===`);
+          state.logs.slice(0, 3).forEach((l) => {
+            lines.push(`${l.ai} - ${l.date} [${l.project}]: ${l.summary}`);
+          });
+        }
+        lines.push(``, `When we finish, output a 6-line SUXEN Smart Import block (Project, AI, Status, Progress, Summary, Next Step) and include time estimates.`);
+        return lines.join("\n");
+      }
+
+      function buildProjectPrompt(project) {
+        const linkList = (project.links || []).filter((l) => l.url).map((l) => `${l.label}: ${l.url}`).join(" | ");
+        return [
+          `Sync SUXEN — Working on: ${project.name}`,
+          `Status: ${project.status} | Stage: ${project.stage} | Progress: ${project.progress}%`,
+          linkList ? `Links: ${linkList}` : "",
+          `Current Next Action (${project.estTime || "5 min"}): ${project.nextStep}`,
+          project.notes ? `Specs/Rules: ${project.notes}` : "",
+          ``,
+          `Tell me how long the next step will take first, keep it practical and iPhone-friendly, and finish with a SUXEN Smart Import block.`
+        ].filter(Boolean).join("\n");
+      }
+
+      function buildImportTemplateRule() {
+        return [
+          `At the end of our session, output a copy-ready SUXEN Smart Import block:`,
+          `- Project: [Project Name]`,
+          `- AI: [Gemini / ChatGPT / Claude]`,
+          `- Status: [Active / Paused / Blocked / Done]`,
+          `- Progress: [0-100%]`,
+          `- Summary: [1-2 sentence update on what changed]`,
+          `- Next Step: [Single concrete next action + time estimate]`
+        ].join("\n");
+      }
+
+      // Smart Import Parser (tolerates markdown, bullets, colons, extra spaces)
+      function parseSmartImport(rawText) {
+        const text = (rawText || "").trim();
+        if (!text) return null;
+
+        const cleanLine = (line) => line.replace(/^[\s•\-\*>]+/, "").replace(/\*\*/g, "").trim();
+        const result = { project: "", ai: "", status: "", progress: null, stage: "", estTime: "", summary: "", nextStep: "" };
+
+        const lines = text.split(/\r?\n/);
+        lines.forEach((raw) => {
+          const line = cleanLine(raw);
+          const m = line.match(/^([A-Za-z\s\/]+?)\s*:\s*(.+)$/);
+          if (!m) return;
+          const key = m[1].toLowerCase().trim();
+          const val = m[2].trim();
+
+          if (key === "project" || key === "name") result.project = val;
+          else if (key === "ai" || key === "author" || key === "model") result.ai = val;
+          else if (key === "status") result.status = val;
+          else if (key === "progress" || key === "percent") {
+            const num = val.match(/(\d{1,3})/);
+            if (num) result.progress = Math.max(0, Math.min(100, parseInt(num[1], 10)));
+          } else if (key === "version" || key === "stage" || key === "version / stage") result.stage = val;
+          else if (key === "time" || key === "est" || key === "estimate") result.estTime = val;
+          else if (key === "summary" || key === "update" || key === "notes") result.summary = val;
+          else if (key === "next step" || key === "next" || key === "next action") result.nextStep = val;
+        });
+
+        // Detect AI from header like "ChatGPT - 2026-12-30:" if AI field missing
+        if (!result.ai) {
+          const headMatch = text.match(/\b(Gemini|ChatGPT|Claude)\b/i);
+          result.ai = headMatch ? headMatch[1] : "Gemini";
+        }
+        // Normalize AI capitalization
+        if (/gemini/i.test(result.ai)) result.ai = "Gemini";
+        else if (/chatgpt|gpt/i.test(result.ai)) result.ai = "ChatGPT";
+        else if (/claude/i.test(result.ai)) result.ai = "Claude";
+
+        // Normalize status
+        if (result.status) {
+          const s = result.status.toLowerCase();
+          if (s.includes("active")) result.status = "Active";
+          else if (s.includes("pause")) result.status = "Paused";
+          else if (s.includes("block")) result.status = "Blocked";
+          else if (s.includes("done") || s.includes("complete")) result.status = "Done";
+        }
+
+        if (!result.project && !result.summary && !result.nextStep) return null;
+        return result;
+      }
+
+      function findMatchingProject(projectName) {
+        if (!projectName) return null;
+        const target = projectName.toLowerCase().trim();
+        return state.projects.find((p) => {
+          const pn = p.name.toLowerCase();
+          return pn === target || pn.includes(target) || target.includes(pn.split("(")[0].trim());
+        }) || null;
+      }
+
+      function updateSmartImportPreview() {
+        const parsed = parseSmartImport($("smartImportInput").value);
+        const box = $("importPreviewBox");
+        if (!parsed) {
+          box.classList.remove("show");
+          return;
+        }
+        const matched = findMatchingProject(parsed.project);
+        $("importMatchLabel").textContent = matched ? `Matched: ${matched.name}` : `New Project: ${parsed.project || "Unnamed"}`;
+        $("importActionBadge").textContent = matched ? "Updates card + adds log" : "Creates project + adds log";
+
+        const items = [
+          { k: "AI", v: parsed.ai },
+          { k: "Status", v: parsed.status || (matched ? matched.status : "Active") },
+          { k: "Progress", v: parsed.progress !== null ? `${parsed.progress}%` : (matched ? `${matched.progress}% (keep)` : "0%") },
+          { k: "Next Step", v: parsed.nextStep || "(unchanged)" }
+        ];
+
+        $("importPreviewGrid").innerHTML = items.map((it) => `
+          <div class="preview-kv">
+            <div class="preview-k">${escapeHtml(it.k)}</div>
+            <div class="preview-v">${escapeHtml(it.v)}</div>
+          </div>
+        `).join("");
+
+        box.classList.add("show");
+      }
+
+      // Project Modal Open / Close / Save
+      function openProjectModal(project, prefillName) {
+        const isEdit = Boolean(project);
+        $("projectModalTitle").textContent = isEdit ? `Edit ${project.name}` : "New Project";
+        $("editProjectId").value = isEdit ? project.id : "";
+        $("editName").value = isEdit ? project.name : (prefillName || "");
+        $("editCategory").value = isEdit ? (project.category || "3D Game") : "3D Game";
+        $("editStatus").value = isEdit ? (project.status || "Active") : "Active";
+        $("editStage").value = isEdit ? (project.stage || "") : "V1.0 Kickoff";
+        $("editPriority").value = isEdit ? (project.priority || "Medium") : "High";
+        const pct = isEdit ? (Number(project.progress) || 0) : 10;
+        $("editProgress").value = pct;
+        $("editProgressReadout").textContent = `${pct}%`;
+        $("editEstTime").value = isEdit ? (project.estTime || "") : "5 min";
+        $("editAis").value = isEdit ? (project.ais || []).join(", ") : "Gemini, ChatGPT";
+        $("editNextStep").value = isEdit ? (project.nextStep || "") : "";
+        $("editNotes").value = isEdit ? (project.notes || "") : "";
+
+        const l1 = isEdit && project.links && project.links[0] ? project.links[0] : { label: "", url: "" };
+        const l2 = isEdit && project.links && project.links[1] ? project.links[1] : { label: "", url: "" };
+        $("editLink1Label").value = l1.label || "";
+        $("editLink1Url").value = l1.url || "";
+        $("editLink2Label").value = l2.label || "";
+        $("editLink2Url").value = l2.url || "";
+
+        $("deleteProjectBtn").style.visibility = isEdit ? "visible" : "hidden";
+        $("projectModal").classList.add("open");
+      }
+
+      function closeProjectModal() {
+        $("projectModal").classList.remove("open");
+      }
+
+      // Wire All Event Listeners
+      function bindEvents() {
+        // Navigation tabs (both rail + bottom nav)
+        document.querySelectorAll("[data-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        // Header Add Project
+        $("headerAddProjectBtn").addEventListener("click", () => openProjectModal(null));
+
+        // Update Reload Button
+        $("reloadAppBtn").addEventListener("click", () => {
+          const clean = location.href.split("?")[0];
+          location.replace(clean + "?updated=" + Date.now());
+        });
+
+        // Focus Card Controls
+        $("focusCycleBtn").addEventListener("click", () => {
+          state.focusIndex = (state.focusIndex || 0) + 1;
+          saveState();
+          renderTelemetryAndFocus();
+        });
+
+        $("focusCopyPromptBtn").addEventListener("click", () => {
+          const pid = $("focusCopyPromptBtn").dataset.projectId;
+          const proj = state.projects.find((p) => p.id === pid);
+          if (proj) copyText(buildProjectPrompt(proj), `Copied kickoff prompt for ${proj.name}`);
+        });
+
+        // Project Search & Filter Chips
+        $("projectSearchInput").addEventListener("input", (e) => {
+          projectSearch = e.target.value;
+          renderProjects();
+        });
+
+        $("projectFilters").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-filter]");
+          if (!btn) return;
+          projectFilter = btn.dataset.filter;
+          $("projectFilters").querySelectorAll(".filter-chip").forEach((c) => c.classList.toggle("active", c === btn));
+          renderProjects();
+        });
+
+        // Project Grid Delegated Actions
+        $("projectsGrid").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-action]");
+          if (!btn) return;
+          const action = btn.dataset.action;
+          const id = btn.dataset.id;
+          const proj = state.projects.find((p) => p.id === id);
+          if (!proj) return;
+
+          if (action === "nudge") {
+            const delta = parseInt(btn.dataset.delta, 10) || 0;
+            proj.progress = Math.max(0, Math.min(100, (Number(proj.progress) || 0) + delta));
+            proj.updatedAt = todayISO();
+            saveState();
+            renderTelemetryAndFocus();
+            renderProjects();
+            renderSystem();
+          } else if (action === "cycle-status") {
+            proj.status = cycleStatus(proj.status);
+            proj.updatedAt = todayISO();
+            saveState();
+            renderTelemetryAndFocus();
+            renderProjects();
+            showToast(`${proj.name} → ${proj.status}`);
+          } else if (action === "toggle-notes") {
+            if (expandedNotes.has(id)) expandedNotes.delete(id);
+            else expandedNotes.add(id);
+            renderProjects();
+          } else if (action === "edit-project") {
+            openProjectModal(proj);
+          } else if (action === "copy-project-prompt") {
+            copyText(buildProjectPrompt(proj), `Copied AI prompt for ${proj.name}`);
+          }
+        });
+
+        // Project Modal Events
+        $("editProgress").addEventListener("input", (e) => {
+          $("editProgressReadout").textContent = `${e.target.value}%`;
+        });
+        $("closeProjectModalBtn").addEventListener("click", closeProjectModal);
+        $("cancelProjectModalBtn").addEventListener("click", closeProjectModal);
+        $("projectModal").addEventListener("click", (e) => {
+          if (e.target === $("projectModal")) closeProjectModal();
+        });
+
+        $("projectForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const id = $("editProjectId").value;
+          const links = [];
+          if ($("editLink1Url").value.trim()) {
+            links.push({
+              label: $("editLink1Label").value.trim() || "Open Link",
+              url: $("editLink1Url").value.trim(),
+              type: /play/i.test($("editLink1Label").value) ? "play" : "repo"
+            });
+          }
+          if ($("editLink2Url").value.trim()) {
+            links.push({
+              label: $("editLink2Label").value.trim() || "Open Link",
+              url: $("editLink2Url").value.trim(),
+              type: /play/i.test($("editLink2Label").value) ? "play" : "repo"
+            });
+          }
+
+          const ais = $("editAis").value
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+          const payload = {
+            name: $("editName").value.trim(),
+            category: $("editCategory").value,
+            status: $("editStatus").value,
+            stage: $("editStage").value.trim(),
+            priority: $("editPriority").value,
+            progress: parseInt($("editProgress").value, 10) || 0,
+            estTime: $("editEstTime").value.trim(),
+            ais: ais.length ? ais : ["Gemini"],
+            nextStep: $("editNextStep").value.trim(),
+            notes: $("editNotes").value.trim(),
+            links,
+            updatedAt: todayISO()
+          };
+
+          if (id) {
+            const idx = state.projects.findIndex((p) => p.id === id);
+            if (idx !== -1) state.projects[idx] = { ...state.projects[idx], ...payload };
+            showToast(`Updated ${payload.name}`);
+          } else {
+            state.projects.unshift({
+              id: "proj-" + Date.now(),
+              ...payload
+            });
+            showToast(`Added ${payload.name}`);
+          }
+
+          saveState();
+          renderAll();
+          closeProjectModal();
+        });
+
+        $("deleteProjectBtn").addEventListener("click", () => {
+          const id = $("editProjectId").value;
+          const proj = state.projects.find((p) => p.id === id);
+          if (!proj) return;
+          if (!confirm(`Delete "${proj.name}" from SUXEN?`)) return;
+          state.projects = state.projects.filter((p) => p.id !== id);
+          saveState();
+          renderAll();
+          closeProjectModal();
+          showToast(`Deleted ${proj.name}`);
+        });
+
+        // AI Sync Buttons
+        $("copySyncBriefBtn").addEventListener("click", () => {
+          copyText(buildFullSyncBrief(), "Full SUXEN Sync Brief copied!");
+        });
+
+        $("copyImportTemplateBtn").addEventListener("click", () => {
+          copyText(buildImportTemplateRule(), "Smart Import rule copied!");
+        });
+
+        $("toggleManualLogBtn").addEventListener("click", () => {
+          const card = $("manualLogCard");
+          card.style.display = card.style.display === "none" ? "block" : "none";
+        });
+        $("closeManualLogBtn").addEventListener("click", () => {
+          $("manualLogCard").style.display = "none";
+        });
+
+        $("saveManualLogBtn").addEventListener("click", () => {
+          const project = $("manualLogProject").value;
+          const ai = $("manualLogAI").value;
+          const summary = $("manualLogSummary").value.trim();
+          const nextStep = $("manualLogNext").value.trim();
+          if (!summary) {
+            showToast("Write a short summary first");
+            return;
+          }
+          state.logs.unshift({
+            id: "log-" + Date.now(),
+            ai,
+            date: todayISO(),
+            project,
+            summary,
+            nextStep
+          });
+          const matched = findMatchingProject(project);
+          if (matched && nextStep) {
+            matched.nextStep = nextStep;
+            matched.updatedAt = todayISO();
+          }
+          $("manualLogSummary").value = "";
+          $("manualLogNext").value = "";
+          $("manualLogCard").style.display = "none";
+          saveState();
+          renderAll();
+          showToast("Handoff logged");
+        });
+
+        // Smart Import
+        $("smartImportInput").addEventListener("input", updateSmartImportPreview);
+
+        $("pasteExampleBtn").addEventListener("click", () => {
+          $("smartImportInput").value = [
+            "- Project: Spielberg-F1",
+            "- AI: Claude",
+            "- Status: Active",
+            "- Progress: 80%",
+            "- Summary: Verified V15 build on GitHub and improved rear-view mirror smoothness for iPhone 15.",
+            "- Next Step: Test race start and tilt steering at 60 FPS on iPhone Safari (5 min)"
+          ].join("\n");
+          updateSmartImportPreview();
+        });
+
+        $("clearImportBtn").addEventListener("click", () => {
+          $("smartImportInput").value = "";
+          updateSmartImportPreview();
+        });
+
+        $("applySmartImportBtn").addEventListener("click", () => {
+          const parsed = parseSmartImport($("smartImportInput").value);
+          if (!parsed) {
+            showToast("Paste a valid Smart Import block first");
+            return;
+          }
+
+          let proj = findMatchingProject(parsed.project);
+          if (proj) {
+            if (parsed.status) proj.status = parsed.status;
+            if (parsed.progress !== null) proj.progress = parsed.progress;
+            if (parsed.stage) proj.stage = parsed.stage;
+            if (parsed.estTime) proj.estTime = parsed.estTime;
+            if (parsed.nextStep) proj.nextStep = parsed.nextStep;
+            if (parsed.ai && !(proj.ais || []).includes(parsed.ai)) {
+              proj.ais = [...(proj.ais || []), parsed.ai];
+            }
+            proj.updatedAt = todayISO();
+          } else {
+            proj = {
+              id: "proj-" + Date.now(),
+              name: parsed.project || "Imported Project",
+              category: "System",
+              status: parsed.status || "Active",
+              priority: "Medium",
+              stage: parsed.stage || "Imported via AI Sync",
+              progress: parsed.progress !== null ? parsed.progress : 10,
+              estTime: parsed.estTime || "5 min",
+              ais: [parsed.ai || "Gemini"],
+              nextStep: parsed.nextStep || "Review imported update.",
+              notes: "",
+              links: [],
+              updatedAt: todayISO()
+            };
+            state.projects.unshift(proj);
+          }
+
+          state.logs.unshift({
+            id: "log-" + Date.now(),
+            ai: parsed.ai || "Gemini",
+            date: todayISO(),
+            project: proj.name,
+            summary: parsed.summary || `Updated ${proj.name} to ${proj.progress}% (${proj.status}).`,
+            nextStep: parsed.nextStep || proj.nextStep
+          });
+
+          $("smartImportInput").value = "";
+          updateSmartImportPreview();
+          saveState();
+          renderAll();
+          showToast(`Synced ${proj.name} from ${parsed.ai}`);
+        });
+
+        // Log Filters & Timeline Actions
+        $("logAiFilters").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-ai]");
+          if (!btn) return;
+          logAiFilter = btn.dataset.ai;
+          $("logAiFilters").querySelectorAll(".filter-chip").forEach((c) => c.classList.toggle("active", c === btn));
+          renderLogs();
+        });
+
+        $("handoffTimeline").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-action]");
+          if (!btn) return;
+          const id = btn.dataset.id;
+          const item = state.logs.find((l) => l.id === id);
+          if (!item) return;
+
+          if (btn.dataset.action === "copy-log") {
+            const text = `${item.ai} - ${item.date}:\n- Project: ${item.project}\n- Update: ${item.summary}${item.nextStep ? `\n- Next Step: ${item.nextStep}` : ""}`;
+            copyText(text, "Copied handoff entry");
+          } else if (btn.dataset.action === "delete-log") {
+            if (!confirm("Delete this log entry from SUXEN?")) return;
+            state.logs = state.logs.filter((l) => l.id !== id);
+            saveState();
+            renderAll();
+            showToast("Log entry removed");
+          }
+        });
+
+        // Inbox Form & List
+        $("inboxForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const text = $("inboxInput").value.trim();
+          if (!text) return;
+          state.inbox.unshift({
+            id: "inb-" + Date.now(),
+            text,
+            tag: $("inboxTag").value,
+            date: todayISO(),
+            done: false
+          });
+          $("inboxInput").value = "";
+          saveState();
+          renderTelemetryAndFocus();
+          renderInbox();
+          showToast("Dropped into Inbox");
+        });
+
+        $("clearDoneInboxBtn").addEventListener("click", () => {
+          const before = state.inbox.length;
+          state.inbox = state.inbox.filter((i) => !i.done);
+          if (state.inbox.length === before) {
+            showToast("No completed items to clear");
+            return;
+          }
+          saveState();
+          renderTelemetryAndFocus();
+          renderInbox();
+          showToast("Cleared completed inbox items");
+        });
+
+        $("inboxList").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-action]");
+          if (!btn) return;
+          const id = btn.dataset.id;
+          const item = state.inbox.find((i) => i.id === id);
+          if (!item) return;
+
+          if (btn.dataset.action === "toggle-inbox") {
+            item.done = !item.done;
+            saveState();
+            renderTelemetryAndFocus();
+            renderInbox();
+          } else if (btn.dataset.action === "delete-inbox") {
+            state.inbox = state.inbox.filter((i) => i.id !== id);
+            saveState();
+            renderTelemetryAndFocus();
+            renderInbox();
+          } else if (btn.dataset.action === "copy-inbox") {
+            copyText(`[SUXEN Idea · ${item.tag}]: ${item.text}`, "Idea copied");
+          } else if (btn.dataset.action === "promote-inbox") {
+            openProjectModal(null, item.text);
+          }
+        });
+
+        // System Launchers Modal
+        $("addLauncherBtn").addEventListener("click", () => {
+          $("launcherNameInput").value = "";
+          $("launcherSubInput").value = "";
+          $("launcherUrlInput").value = "";
+          $("launcherModal").classList.add("open");
+        });
+        const closeLauncherModal = () => $("launcherModal").classList.remove("open");
+        $("closeLauncherModalBtn").addEventListener("click", closeLauncherModal);
+        $("cancelLauncherModalBtn").addEventListener("click", closeLauncherModal);
+        $("launcherModal").addEventListener("click", (e) => {
+          if (e.target === $("launcherModal")) closeLauncherModal();
+        });
+
+        $("launcherForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          state.launchers.push({
+            id: "l-" + Date.now(),
+            name: $("launcherNameInput").value.trim(),
+            sub: $("launcherSubInput").value.trim() || "Quick link",
+            url: $("launcherUrlInput").value.trim(),
+            accent: "default"
+          });
+          saveState();
+          renderSystem();
+          closeLauncherModal();
+          showToast("Launcher added");
+        });
+
+        $("launcherGrid").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-action='delete-launcher']");
+          if (!btn) return;
+          state.launchers = state.launchers.filter((l) => l.id !== btn.dataset.id);
+          saveState();
+          renderSystem();
+          showToast("Launcher removed");
+        });
+
+        // System Update & Backup Controls
+        $("checkUpdateBtn").addEventListener("click", () => checkForRemoteUpdate(true));
+        $("forceRefreshBtn").addEventListener("click", () => {
+          const clean = location.href.split("?")[0];
+          location.replace(clean + "?r=" + Date.now());
+        });
+
+        $("copySyncCodeBtn").addEventListener("click", () => {
+          try {
+            const json = JSON.stringify(state);
+            const encoded = btoa(unescape(encodeURIComponent(json)));
+            copyText("SUXEN2:" + encoded, "Sync Code copied — paste on your other device!");
+          } catch (e) {
+            showToast("Could not generate Sync Code");
+          }
+        });
+
+        const closeSyncCodeModal = () => $("syncCodeModal").classList.remove("open");
+        $("pasteSyncCodeBtn").addEventListener("click", () => {
+          $("syncCodeTextarea").value = "";
+          $("syncCodeModal").classList.add("open");
+        });
+        $("closeSyncCodeModalBtn").addEventListener("click", closeSyncCodeModal);
+        $("cancelSyncCodeBtn").addEventListener("click", closeSyncCodeModal);
+        $("syncCodeModal").addEventListener("click", (e) => {
+          if (e.target === $("syncCodeModal")) closeSyncCodeModal();
+        });
+
+        $("confirmSyncCodeBtn").addEventListener("click", () => {
+          try {
+            const raw = $("syncCodeTextarea").value.trim();
+            let parsed;
+            if (raw.startsWith("SUXEN2:")) {
+              const decoded = decodeURIComponent(escape(atob(raw.slice(7))));
+              parsed = JSON.parse(decoded);
+            } else {
+              parsed = JSON.parse(raw);
+            }
+            if (!parsed || !Array.isArray(parsed.projects)) throw new Error("Invalid data");
+            state = {
+              schemaVersion: 2,
+              driveHubUrl: parsed.driveHubUrl || DEFAULT_DRIVE_URL,
+              focusIndex: parsed.focusIndex || 0,
+              projects: parsed.projects,
+              logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+              inbox: Array.isArray(parsed.inbox) ? parsed.inbox : [],
+              launchers: Array.isArray(parsed.launchers) && parsed.launchers.length ? parsed.launchers : clone(DEFAULT_STATE.launchers)
+            };
+            saveState();
+            renderAll();
+            closeSyncCodeModal();
+            showToast("State imported successfully!");
+          } catch (err) {
+            showToast("Invalid Sync Code — check what you pasted");
+          }
+        });
+
+        $("exportJsonBtn").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `suxen-backup-${todayISO()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast("Backup JSON downloaded");
+        });
+
+        $("importJsonTriggerBtn").addEventListener("click", () => $("importJsonFileInput").click());
+        $("importJsonFileInput").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (!parsed || !Array.isArray(parsed.projects)) throw new Error("Invalid backup");
+              state = {
+                schemaVersion: 2,
+                driveHubUrl: parsed.driveHubUrl || DEFAULT_DRIVE_URL,
+                focusIndex: parsed.focusIndex || 0,
+                projects: parsed.projects,
+                logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+                inbox: Array.isArray(parsed.inbox) ? parsed.inbox : [],
+                launchers: Array.isArray(parsed.launchers) && parsed.launchers.length ? parsed.launchers : clone(DEFAULT_STATE.launchers)
+              };
+              saveState();
+              renderAll();
+              showToast("Backup restored!");
+            } catch (err) {
+              showToast("Invalid SUXEN JSON file");
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = "";
+        });
+
+        $("saveDriveUrlBtn").addEventListener("click", () => {
+          const val = $("driveHubUrlInput").value.trim();
+          if (!val) return;
+          state.driveHubUrl = val;
+          saveState();
+          renderAll();
+          showToast("Drive Hub link saved");
+        });
+
+        $("resetDefaultsBtn").addEventListener("click", () => {
+          if (!confirm("Reset SUXEN back to the default synced projects and logs?")) return;
+          state = clone(DEFAULT_STATE);
+          saveState();
+          renderAll();
+          showToast("Reset to synced defaults");
+        });
+      }
+
+      // Live Clock Chip (Desktop)
+      function updateClock() {
+        const el = $("desktopClock");
+        if (!el) return;
+        const now = new Date();
+        el.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+
+      // Boot
+      setupPwaAssets();
+      bindEvents();
+      renderAll();
+      updateClock();
+      setInterval(updateClock, 30000);
+      setTimeout(() => checkForRemoteUpdate(false), 2500);
+    })();
+  </script>
+</body>
+</html>

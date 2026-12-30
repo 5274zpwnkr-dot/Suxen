@@ -1,0 +1,230 @@
+{
+  "projects": [
+    {
+      "id": "spielberg-f1",
+      "name": "Spielberg-F1",
+      "category": "3D Game",
+      "status": "Active",
+      "priority": "High",
+      "stage": "Pole position V23 live · V24 next",
+      "progress": 75,
+      "estTime": "5–10 min",
+      "ais": [
+        "Gemini",
+        "ChatGPT",
+        "Claude"
+      ],
+      "nextStep": "Test Spa on iPhone 15 in cockpit view with 20 cars on Medium, dry then wet. Record lowest FPS and spray visibility before V24.",
+      "notes": "ChatGPT - Date: 2026-12-30. Pole position V23 is live. Read the latest SUXEN Drive handoff, then source/V23-notes.md in Spielberg-F1 on main. Check the current commit before editing. Use one AI editor at a time. V23 adds woven gloves, wet roads, spray, storm lighting and passing audio. Keep handling, opponents, joystick sensitivity 15, pedals, HUD, hidden cockpit halo, garage, music and saves unchanged. Target 45–60 FPS. Prioritise performance if the minimum is below 45. Edit source/src, compare tools/feel.py before and after, rebuild and test. Changes to app on main publish automatically. Progress tracks the wider project. V23 has shipped.",
+      "links": [
+        {
+          "label": "Play Live",
+          "url": "https://pole-position-game.vercel.app/",
+          "type": "play"
+        },
+        {
+          "label": "V23 notes",
+          "url": "https://github.com/5274zpwnkr-dot/Spielberg-F1/blob/main/source/V23-notes.md",
+          "type": "repo"
+        },
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/5274zpwnkr-dot/Spielberg-F1",
+          "type": "repo"
+        }
+      ]
+    },
+    {
+      "id": "prague-drive",
+      "name": "Prague Drive (Open Prague)",
+      "category": "3D Game",
+      "status": "Active",
+      "priority": "High",
+      "stage": "v5.5 live · Architecture, materials & lighting",
+      "progress": 60,
+      "estTime": "10 min",
+      "ais": [
+        "ChatGPT",
+        "Claude"
+      ],
+      "nextStep": "Play v5.5 on iPhone 15 in landscape: drive Karlova, the river and the tunnel, try all 3 cockpits, and add ?debug=1 to the link to read the FPS (goal 60).",
+      "notes": "Free driving in Prague for iPhone Safari landscape. Cars: Golf GTI, RS 6 Avant, 911 GT3. Done since Update 1 — U2: street details, landmarks, 12 drivable courtyards. U3: 3 more bridges, Letná tunnel, underground parking, tap-to-open city map (39 km of roads). U4: working traffic lights, trams 7/9/17/26, pedestrians, Light/Normal/Busy traffic. U5: 3 cockpits, crash dents, new grip and engine sound. v5.5: detailed facades, water reflections, bloom, fog, colour grading. If it runs slowly, add ?lite to the link. No iPhone FPS result logged yet. One improvement at a time. 60% is Claude's estimate — adjust it after your test.",
+      "links": [
+        {
+          "label": "Play Live",
+          "url": "https://5274zpwnkr-dot.github.io/open-wrld-game-prague/",
+          "type": "play"
+        },
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/5274zpwnkr-dot/open-wrld-game-prague",
+          "type": "repo"
+        }
+      ]
+    },
+    {
+      "id": "autobahn-tiktok",
+      "name": "Autobahn TikTok Edits",
+      "category": "Video",
+      "status": "Active",
+      "priority": "Medium",
+      "stage": "Sommer 2014 posted · Sommer 2005 in production",
+      "progress": 60,
+      "estTime": "5 min",
+      "ais": [
+        "Gemini",
+        "ChatGPT",
+        "Claude"
+      ],
+      "nextStep": "Continue Sommer 2005 with Claude on the PC. Start with the opening shot: the BMW already closing in through the Golf's mirror.",
+      "notes": "Ep. 1 Sommer 2014 (Golf GTI → Audi RS4 → 911 Turbo S): posted, did well. Ep. 2 Sommer 2005 (red Golf 5 GTI → blue BMW M3 E46 → silver Porsche Carrera GT): being made with Claude on the PC, last noted 25 Dec. Ep. 3 idea Sommer 1995 (Golf III VR6 → Audi RS2 Avant → 911 Turbo 993): Gemini's script and shot list are ready. Formula: 9:16, 1080×1920, 60 fps, 40–50 s, start at speed, one key number at a time top-left, yellow-pill captions, calm deep German voice, electronic music, clean end cut, one full-quality export. Check the car model matches the year before rendering. Keep separate from Astra and Spielberg-F1.",
+      "links": [
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/5274zpwnkr-dot/es-ist-sommer-2010",
+          "type": "repo"
+        }
+      ]
+    },
+    {
+      "id": "astra-video",
+      "name": "Astra",
+      "category": "Video",
+      "status": "Active",
+      "priority": "Medium",
+      "stage": "V6 Exported (ASML Chipmaking Cut)",
+      "progress": 85,
+      "estTime": "2 min",
+      "ais": [
+        "ChatGPT",
+        "Claude"
+      ],
+      "nextStep": "Review the last 5 seconds of Astra-V6.mp4 (ASML chipmaking shot) against brief before publishing.",
+      "notes": "Separate from the Autobahn series. V1 (24 s, Saturn) is posted: 524 views and 8 likes in 16 hours. V3 falcon cut is in Drive; a Concorde remake of it was started with Claude on 24 Dec, result not logged. V5 focused on GPT. V6 swaps the robotic arm ending for 5 seconds of ASML chipmaking (Astra-V6.mp4 in the ChatGPT Library), not confirmed as posted. Style for new cuts: about 25 s, fast TikTok edit, realistic prompt opening, few science slides, short punchy text, inside TikTok safe zones.",
+      "links": []
+    },
+    {
+      "id": "rs6-tiktok",
+      "name": "Audi RS6 TikTok",
+      "category": "Video",
+      "status": "Paused",
+      "priority": "Low",
+      "stage": "V4 stopped · Rebuild plan ready",
+      "progress": 30,
+      "estTime": "5 min",
+      "ais": [
+        "Claude",
+        "ChatGPT"
+      ],
+      "nextStep": "When you want to restart: download one accurate RS6 3D model for the rotating car shot.",
+      "notes": "Paused at your request. V3 exists (56 s, 20 red slides). Rebuild choices from 26 Dec: wide format, about 35 s, AI voice from Claude, rotating 3D car, look of the Lamborghini SVJ reference, sound of the VW diesel reference. Lessons: open on the best moment, not the boot; avoid a boxy model, tiny labels and repeated slides. 30% is Claude's estimate.",
+      "links": []
+    },
+    {
+      "id": "ai-curve-tiktok",
+      "name": "AI Curve TikTok",
+      "category": "Video",
+      "status": "Active",
+      "priority": "Medium",
+      "stage": "V3 · Last two slides need a reset",
+      "progress": 65,
+      "estTime": "5 min",
+      "ais": [
+        "Claude"
+      ],
+      "nextStep": "Decide what the last two slides should show, then have Claude rebuild only that ending.",
+      "notes": "30 s remake about how fast AI is improving. Viewer should feel amazed and want to learn and adapt. White intro, dark climax, smooth speed-ramp edit, same music, few graphs. Last noted 25 Dec. 65% is Claude's estimate.",
+      "links": []
+    },
+    {
+      "id": "suxen-hub",
+      "name": "SUXEN Command Center",
+      "category": "System",
+      "status": "Active",
+      "priority": "High",
+      "stage": "v2.1 live · Brain tab added",
+      "progress": 80,
+      "estTime": "2 min",
+      "ais": [
+        "Gemini",
+        "ChatGPT",
+        "Claude"
+      ],
+      "nextStep": "Open the Brain tab on your iPhone, spin it and tap a few neurons. Tell Claude if it stutters.",
+      "notes": "Live on GitHub Pages. Project news sits in data.json in the suxen repo: AIs with GitHub access edit only that file and the app loads it on open. Others give a Smart Import block to paste. The Google Doc stays the long-form shared notes. Edits on the iPhone do not reach the PC by themselves; use the Sync Code in System. 80% is Claude's estimate.",
+      "links": [
+        {
+          "label": "Drive AI Hub",
+          "url": "https://docs.google.com/document/d/1Eb2SMllh6mw5DU9A1ax7lZfbG8cyMYW5SGGtet5bqc8/edit",
+          "type": "drive"
+        }
+      ]
+    }
+  ],
+  "logs": [
+    {
+      "id": "log-2026-12-30-claude-21",
+      "ai": "Claude",
+      "date": "2026-12-30",
+      "project": "SUXEN Command Center",
+      "summary": "SUXEN 2.1: shorter home screen, Done and Idea buttons, one-tap handover to Claude, ChatGPT or Gemini, project news that loads by itself, and the 3D Brain tab.",
+      "nextStep": "Try the Brain tab on the iPhone (2 min)."
+    },
+    {
+      "id": "log-2026-12-30-claude-prague",
+      "ai": "Claude",
+      "date": "2026-12-30",
+      "project": "Prague Drive (Open Prague)",
+      "summary": "Card brought up to date from GitHub: the game went from Update 1 to v5.5 on 28–29 Dec (courtyards, tunnel, city map, trams, traffic lights, pedestrians, cockpits, crash dents, reflections and new lighting).",
+      "nextStep": "Test v5.5 on iPhone 15 and note the FPS (10 min)."
+    },
+    {
+      "id": "log-2026-12-30-claude-video",
+      "ai": "Claude",
+      "date": "2026-12-30",
+      "project": "TikTok Videos",
+      "summary": "Sommer 2014 marked as posted, Sommer 2005 as the current episode, Sommer 1995 script ready as the one after. Added cards for the RS6 video (paused) and the AI Curve video. Astra notes updated.",
+      "nextStep": "Continue Sommer 2005, starting with the opening mirror shot (5 min)."
+    },
+    {
+      "id": "log-2026-12-30-chatgpt-pp23",
+      "ai": "ChatGPT",
+      "date": "2026-12-30",
+      "project": "Spielberg-F1",
+      "summary": "Pole position V23 is live. Cockpit, wet racing and pass-by sound were upgraded. Driving tests matched V22. Both builds passed 31/32 checks with the same V15 steering migration exception. Read the Drive handoff and source/V23-notes.md before V24.",
+      "nextStep": "Check Spa on iPhone 15 at Medium with 20 cars, dry and wet. Report the lowest FPS and whether braking markers stay visible (5–10 min)."
+    },
+    {
+      "id": "log-2026-12-30-gemini",
+      "ai": "Gemini",
+      "date": "2026-12-30",
+      "project": "SUXEN Command Center",
+      "summary": "Built SUXEN V2.0 standalone iPhone & PC web app with 5 synced projects, Focus Target banner, Smart Import live preview parser, One-Tap Launchpad, Sync Code backup, and automatic GitHub Pages update detection.",
+      "nextStep": "Upload index.html to GitHub Pages and Add to iPhone Home Screen (2–3 min)."
+    },
+    {
+      "id": "log-2026-12-29-chatgpt-prague",
+      "ai": "ChatGPT",
+      "date": "2026-12-29",
+      "project": "Prague Drive (Open Prague)",
+      "summary": "Documented Update 1 for iPhone Safari landscape: proportional steering, saved TC and ABS settings, and road recovery after entering the Vltava.",
+      "nextStep": "Test steering and road recovery on iPhone Safari (5 min)."
+    },
+    {
+      "id": "log-2026-12-29-chatgpt-multi",
+      "ai": "ChatGPT",
+      "date": "2026-12-29",
+      "project": "Spielberg-F1 & Video Projects",
+      "summary": "Verified live Drive Hub (Spielberg-F1 75%). Logged V16 graphics + racing priorities, kept Autobahn RS6 V4 paused, and recorded Astra-V6.mp4 export with 5s ASML chipmaking ending.",
+      "nextStep": "Verify Claude reads Drive Hub (5 min) and review final 5s of Astra-V6.mp4 (2 min)."
+    },
+    {
+      "id": "log-2026-12-29-gemini-v1",
+      "ai": "Gemini",
+      "date": "2026-12-29",
+      "project": "SUXEN Command Center",
+      "summary": "Created SUXEN V1.0 and set up the brand-new SUXEN - AI Command Hub Google Doc as the central multi-AI brain replacing NEXUS and Apple Freeform.",
+      "nextStep": "Connect ChatGPT and Claude to SUXEN - AI Command Hub."
+    }
+  ]
+}

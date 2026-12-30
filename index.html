@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
-  <meta name="suxen-version" content="2.0.3" />
-  <meta name="suxen-build" content="2026-12-30-launchpad" />
+  <meta name="suxen-version" content="2.1.0" />
+  <meta name="suxen-build" content="2026-12-30-brain" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1256,8 +1256,8 @@
       border-top: 1px solid var(--border);
       padding: 6px 8px calc(8px + var(--safe-bottom));
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
     }
 
     .tab-btn {
@@ -1461,6 +1461,57 @@
     }
 
     /* Responsive Desktop Breakpoints */
+    /* ===== 2.1: home, Brain, quick dialogs ===== */
+    .hand-row { display: grid; grid-template-columns: auto repeat(3, 1fr); align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-secondary); }
+    .hand-btn { display: flex; align-items: center; justify-content: center; min-height: 40px; border-radius: 10px; border: 1px solid; font-size: 13px; font-weight: 700; }
+    .hand-btn[data-hand="Claude"] { color: #FCD34D; border-color: var(--amber-border); background: var(--amber-soft); }
+    .hand-btn[data-hand="ChatGPT"] { color: #6EE7B7; border-color: var(--green-border); background: var(--green-soft); }
+    .hand-btn[data-hand="Gemini"] { color: #93C5FD; border-color: rgba(96, 165, 250, 0.35); background: var(--blue-soft); }
+    .hand-btn:active { transform: scale(0.97); }
+    .home-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 20px; }
+    .home-tools .btn { min-height: 42px; padding: 8px 6px; }
+    .focus-controls .btn { min-height: 42px; flex: 1; font-size: 14px; }
+    .list-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .list-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
+    .news-note { flex: 1; font-size: 12px; color: var(--text-secondary); }
+    .toolbar[hidden] { display: none; }
+    .projects-grid { gap: 8px; align-items: start; }
+    .project-card { padding: 0; gap: 0; border-radius: 14px; }
+    .project-row { display: grid; grid-template-columns: 8px minmax(0, 1fr) 74px 14px; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 9px 14px; border: 0; background: none; text-align: left; cursor: pointer; border-radius: 14px; }
+    .row-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .row-dot.paused { background: var(--amber); } .row-dot.blocked { background: var(--red); } .row-dot.done { background: var(--text-muted); }
+    .row-name { display: block; font-size: 15px; font-weight: 700; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-new { margin-left: 7px; padding: 1px 6px; border-radius: 6px; background: var(--cyan); color: #041017; font-size: 11px; font-weight: 800; }
+    .row-stage { display: block; font-size: 12.5px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-pct { font-size: 13px; font-weight: 700; text-align: right; display: block; margin-bottom: 4px; }
+    .row-meter { display: block; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .row-meter i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #22D3EE, #3B82F6); }
+    .row-chevron { color: var(--text-muted); transition: transform 0.18s ease; }
+    .project-row[aria-expanded="true"] .row-chevron { transform: rotate(90deg); }
+    .project-body { display: flex; flex-direction: column; gap: 13px; padding: 4px 14px 14px; }
+    .group-toggle { grid-column: 1 / -1; min-height: 44px; border: 0; background: none; color: var(--text-secondary); font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; padding: 6px 2px 2px; }
+    button:focus-visible, a:focus-visible, .brain-stage canvas:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    #view-brain { animation: none; }
+    .brain-stage { position: relative; margin: -18px -16px -24px; height: calc(100vh - 119px - var(--safe-top) - var(--safe-bottom)); height: calc(100dvh - 119px - var(--safe-top) - var(--safe-bottom)); min-height: 440px; overflow: hidden; background: radial-gradient(60% 45% at 50% 42%, rgba(34, 80, 160, 0.2), transparent 75%); }
+    body.on-brain .main-area { padding-bottom: 0; }
+    body.on-brain .toast { top: calc(var(--safe-top) + 118px); bottom: auto; }
+    .brain-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    .brain-stage canvas:active { cursor: grabbing; }
+    .brain-filter { position: absolute; top: 12px; left: 12px; right: 12px; justify-content: center; }
+    .brain-filter .filter-chip { min-height: 36px; background: rgba(7, 10, 16, 0.6); }
+    .brain-filter i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; }
+    .brain-panel { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 14px; border-radius: 16px; background: rgba(13, 18, 28, 0.9); border: 1px solid var(--border-strong); }
+    .brain-panel-head { display: flex; align-items: flex-start; gap: 8px; }
+    .brain-panel-head > div { flex: 1; min-width: 0; }
+    .brain-panel h2 { margin: 0; font-size: 17px; font-weight: 800; }
+    .brain-panel p { margin: 6px 0 0; font-size: 13.5px; color: var(--text-secondary); }
+    .brain-panel p.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: var(--text); }
+    .brain-step { width: 40px; height: 40px; flex: none; border-radius: 10px; border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.05); font-size: 18px; cursor: pointer; }
+    .brain-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .brain-actions .btn { min-height: 40px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
     @media (min-width: 700px) {
       .kpi-grid {
         grid-template-columns: repeat(4, 1fr);
@@ -1515,6 +1566,13 @@
       .container {
         padding: 24px 28px 40px;
       }
+      body.on-brain .container { max-width: none; }
+      .brain-stage { margin: -24px -28px -40px; height: calc(100vh - 56px); }
+      .brain-panel { left: auto; right: 24px; bottom: 24px; width: 340px; }
+      .home-tools { grid-template-columns: repeat(3, max-content); }
+      .home-tools .btn { padding: 8px 16px; }
+      .hand-row { grid-template-columns: auto repeat(3, 130px); }
+      .focus-controls .btn { flex: none; padding: 8px 22px; }
     }
   </style>
 </head>
@@ -1538,7 +1596,7 @@
         </div>
         <div>
           <div class="brand-name">SUXEN</div>
-          <div class="brand-sub mono">V2.0 · JORIS HUD</div>
+          <div class="brand-sub mono">V2.1 · JORIS HUD</div>
         </div>
       </div>
 
@@ -1546,9 +1604,16 @@
         <button type="button" class="rail-btn active" data-tab="command">
           <span class="rail-btn-left">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-            Command
+            Home
           </span>
           <span class="nav-badge mono" id="railProjectCount">5</span>
+        </button>
+
+        <button type="button" class="rail-btn" data-tab="brain">
+          <span class="rail-btn-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg>
+            Brain
+          </span>
         </button>
 
         <button type="button" class="rail-btn" data-tab="sync">
@@ -1600,7 +1665,7 @@
       <div class="rail-footer">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
           <span><span class="status-dot"></span>Local Save Active</span>
-          <span class="mono" style="color:var(--cyan);">v2.0.3</span>
+          <span class="mono" style="color:var(--cyan);">v2.1.0</span>
         </div>
         <div id="railSyncMeta" style="font-size:11px;color:var(--text-muted);">Synced with Drive Hub</div>
       </div>
@@ -1619,22 +1684,22 @@
               </svg>
             </div>
             <span class="mobile-brand-title">SUXEN</span>
-            <span class="version-chip mono">V2.0</span>
+            <span class="version-chip mono">V2.1</span>
           </div>
 
           <div class="desktop-page-heading">
-            <h1 id="desktopPageTitle" class="desktop-page-title">Command Center</h1>
+            <h1 id="desktopPageTitle" class="desktop-page-title">Home</h1>
             <span class="version-chip mono" id="desktopClock">LIVE</span>
           </div>
 
           <div class="header-actions">
-            <a id="headerDriveHubBtn" class="btn btn-hub btn-sm" href="#" target="_blank" rel="noopener noreferrer" title="Open SUXEN - AI Command Hub in Google Drive">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              <span>Drive Hub</span>
-            </a>
+            <button type="button" id="headerIdeaBtn" class="btn btn-hub btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.1 14c.2-1 .7-1.7 1.4-2.5A4.6 4.6 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.8 1.2 1.5 1.4 2.5"/></svg>
+              <span>Idea</span>
+            </button>
             <button type="button" id="headerAddProjectBtn" class="btn btn-primary btn-sm">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              <span>New</span>
+              <span>Project</span>
             </button>
           </div>
         </div>
@@ -1643,36 +1708,12 @@
       <main class="container">
         <!-- ==================== TAB 1: COMMAND ==================== -->
         <section id="view-command" class="view-panel active">
-          <!-- KPI Telemetry Row -->
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <div class="kpi-label">Active Projects</div>
-              <div class="kpi-value mono" id="kpiActiveCount">0</div>
-              <div class="kpi-sub" id="kpiTotalSub">0 tracked total</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Avg Progress</div>
-              <div class="kpi-value mono" id="kpiAvgProgress">0%</div>
-              <div class="kpi-sub" id="kpiProgressSub">Across active builds</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Quickest Win</div>
-              <div class="kpi-value mono" id="kpiQuickestTime" style="color:var(--amber);">--</div>
-              <div class="kpi-sub" id="kpiQuickestProject">No active tasks</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">AI Handoffs</div>
-              <div class="kpi-value mono" id="kpiSyncCount" style="color:var(--cyan);">0</div>
-              <div class="kpi-sub" id="kpiLastSyncSub">Multi-AI synced</div>
-            </div>
-          </div>
-
           <!-- Up Next Focus Banner -->
           <div id="focusCard" class="focus-card">
             <div class="focus-top">
               <span class="focus-eyebrow">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                UP NEXT · FOCUS TARGET
+                Up next
               </span>
               <span id="focusTimePill" class="pill pill-time mono">⏱ 5 min</span>
             </div>
@@ -1681,14 +1722,32 @@
               <p id="focusAction" class="focus-action-text"></p>
             </div>
             <div class="focus-controls">
-              <button type="button" id="focusCopyPromptBtn" class="btn btn-primary btn-sm">Copy AI Kickoff Prompt</button>
-              <a id="focusOpenLinkBtn" class="btn btn-sm" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Open Project ↗</a>
-              <button type="button" id="focusCycleBtn" class="btn btn-sm">Next Target →</button>
+              <a id="focusOpenLinkBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Open</a>
+              <button type="button" id="focusDoneBtn" class="btn">Done</button>
+              <button type="button" id="focusCycleBtn" class="btn">Skip</button>
+            </div>
+            <div class="hand-row" id="handRow">
+              <span>Hand to</span>
+              <a class="hand-btn" data-hand="Claude" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude</a>
+              <a class="hand-btn" data-hand="ChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
+              <a class="hand-btn" data-hand="Gemini" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a>
             </div>
           </div>
 
+          <div class="home-tools">
+            <button type="button" id="homePasteBtn" class="btn">Paste update</button>
+            <button type="button" id="homeBriefBtn" class="btn">Copy brief</button>
+            <a id="homeDriveBtn" class="btn" href="#" target="_blank" rel="noopener noreferrer">Drive doc</a>
+          </div>
+
+          <div class="list-head">
+            <h2>Projects</h2>
+            <span id="newsNote" class="news-note"></span>
+            <button type="button" id="findToggleBtn" class="btn btn-ghost btn-sm" aria-expanded="false" aria-controls="projectToolbar">Find</button>
+          </div>
+
           <!-- Search + Filter Toolbar -->
-          <div class="toolbar">
+          <div class="toolbar" id="projectToolbar" hidden>
             <div class="search-wrap">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               <input id="projectSearchInput" class="input" type="search" placeholder="Search projects, next steps, or AI notes..." />
@@ -1706,6 +1765,20 @@
 
           <!-- Projects Grid -->
           <div id="projectsGrid" class="projects-grid"></div>
+        </section>
+
+        <!-- ==================== BRAIN ==================== -->
+        <section id="view-brain" class="view-panel">
+          <div class="brain-stage" id="brainStage">
+            <canvas id="brainCanvas" role="img" aria-label="Your projects and AIs shown as neurons in a brain. Use the arrow buttons to go through them."></canvas>
+            <div class="chip-row brain-filter" id="brainFilter">
+              <button type="button" class="filter-chip active" data-brain-ai="">All</button>
+              <button type="button" class="filter-chip" data-brain-ai="claude"><i style="background:#FBB03B"></i>Claude</button>
+              <button type="button" class="filter-chip" data-brain-ai="chatgpt"><i style="background:#34D399"></i>ChatGPT</button>
+              <button type="button" class="filter-chip" data-brain-ai="gemini"><i style="background:#60A5FA"></i>Gemini</button>
+            </div>
+            <div class="brain-panel" id="brainPanel" aria-live="polite"></div>
+          </div>
         </section>
 
         <!-- ==================== TAB 2: AI SYNC ==================== -->
@@ -1852,6 +1925,30 @@
             <div id="launcherGrid" class="launcher-grid"></div>
           </div>
 
+          <!-- KPI Telemetry Row -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Active Projects</div>
+              <div class="kpi-value mono" id="kpiActiveCount">0</div>
+              <div class="kpi-sub" id="kpiTotalSub">0 tracked total</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Avg Progress</div>
+              <div class="kpi-value mono" id="kpiAvgProgress">0%</div>
+              <div class="kpi-sub" id="kpiProgressSub">Across active builds</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Quickest Win</div>
+              <div class="kpi-value mono" id="kpiQuickestTime" style="color:var(--amber);">--</div>
+              <div class="kpi-sub" id="kpiQuickestProject">No active tasks</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">AI Handoffs</div>
+              <div class="kpi-value mono" id="kpiSyncCount" style="color:var(--cyan);">0</div>
+              <div class="kpi-sub" id="kpiLastSyncSub">Multi-AI synced</div>
+            </div>
+          </div>
+
           <div class="two-col-grid">
             <!-- Visual Progress Telemetry -->
             <div class="panel-card">
@@ -1866,9 +1963,9 @@
               <div class="panel-header">
                 <div>
                   <h2 class="panel-title">Web App & Auto-Update</h2>
-                  <p class="panel-subtitle">Same Home Screen icon updates automatically via GitHub Pages.</p>
+                  <p class="panel-subtitle">Project news loads by itself when you open SUXEN.</p>
                 </div>
-                <span class="version-chip mono">v2.0.3</span>
+                <span class="version-chip mono">v2.1.0</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--text-secondary);">
                 <div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(7,10,16,0.55);border-radius:8px;border:1px solid var(--border);">
@@ -1876,8 +1973,8 @@
                   <strong id="appModeReadout" style="color:#FFFFFF;">Browser</strong>
                 </div>
                 <div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(7,10,16,0.55);border-radius:8px;border:1px solid var(--border);">
-                  <span>Build Date</span>
-                  <strong class="mono" style="color:#FFFFFF;">2026-12-30</strong>
+                  <span>Project news</span>
+                  <strong id="newsReadout" style="color:#FFFFFF;">Not checked yet</strong>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
                   <button type="button" id="checkUpdateBtn" class="btn btn-primary btn-sm">Check for Update</button>
@@ -1913,29 +2010,6 @@
             </div>
           </div>
 
-          <!-- Permanent Web App Setup Guide -->
-          <div class="panel-card">
-            <div class="panel-header">
-              <div>
-                <h2 class="panel-title">Permanent iPhone Web App Setup (~2 min)</h2>
-                <p class="panel-subtitle">Host once on GitHub Pages so future SUXEN updates appear automatically on your Home Screen icon.</p>
-              </div>
-            </div>
-            <div class="guide-steps">
-              <div class="guide-step">
-                <span class="step-num">1</span>
-                <div>Create a GitHub repo named <strong class="mono" style="color:#fff;">suxen</strong> (under <span class="mono">5274zpwnkr-dot</span>) and upload this <strong class="mono" style="color:#fff;">index.html</strong> file.</div>
-              </div>
-              <div class="guide-step">
-                <span class="step-num">2</span>
-                <div>In repo <strong style="color:#fff;">Settings → Pages</strong>, set Source to <strong style="color:#fff;">Deploy from a branch → main / (root)</strong>. Your live app appears at <span class="mono" style="color:var(--cyan);">5274zpwnkr-dot.github.io/suxen/</span>.</div>
-              </div>
-              <div class="guide-step">
-                <span class="step-num">3</span>
-                <div>Open that link in <strong style="color:#fff;">iPhone Safari</strong> → tap <strong style="color:#fff;">Share → Add to Home Screen</strong>. Whenever we upgrade SUXEN later, replace <span class="mono">index.html</span> in GitHub and your icon updates itself automatically.</div>
-              </div>
-            </div>
-          </div>
         </section>
       </main>
     </div>
@@ -1945,7 +2019,11 @@
   <nav class="bottom-nav" aria-label="Mobile navigation">
     <button type="button" class="tab-btn active" data-tab="command">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-      <span>Command</span>
+      <span>Home</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="brain">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg>
+      <span>Brain</span>
     </button>
     <button type="button" class="tab-btn" data-tab="sync">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
@@ -2062,6 +2140,53 @@
     </div>
   </div>
 
+  <!-- Done Modal -->
+  <div id="doneModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="doneModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="doneModalTitle" class="modal-title">Done</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close="doneModal" aria-label="Close">✕</button>
+      </div>
+      <form id="doneForm" class="form-grid">
+        <div>
+          <label class="field-label" for="doneSummary">What did you finish?</label>
+          <textarea id="doneSummary" class="textarea" style="min-height:76px;"></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="doneNext">What's next?</label>
+          <input id="doneNext" class="input" type="text" placeholder="Leave empty if you don't know yet" autocomplete="off" />
+        </div>
+        <div>
+          <label class="field-label" for="doneProgress">Progress: <span id="doneProgressReadout" class="mono">50%</span></label>
+          <input id="doneProgress" type="range" min="0" max="100" step="5" style="width:100%;accent-color:#22D3EE;margin-top:8px;" />
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;font-size:14px;min-height:40px;"><input id="doneWhole" type="checkbox" style="width:20px;height:20px;accent-color:#22D3EE;" /> The whole project is finished</label>
+        <button type="submit" class="btn btn-primary" style="min-height:44px;">Save to log</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Idea Modal -->
+  <div id="ideaModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ideaModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="ideaModalTitle" class="modal-title">New idea</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close="ideaModal" aria-label="Close">✕</button>
+      </div>
+      <form id="ideaForm" class="form-grid">
+        <input id="ideaInput" class="input" type="text" aria-label="Your idea" placeholder="Car edit, game feature, anything" autocomplete="off" />
+        <select id="ideaTag" class="select" aria-label="Kind of idea">
+          <option value="Idea">Idea</option>
+          <option value="Game Feature">Game Feature</option>
+          <option value="Video Hook">Video Hook</option>
+          <option value="AI Task">AI Task</option>
+          <option value="Bug / Fix">Bug / Fix</option>
+        </select>
+        <button type="submit" class="btn btn-primary" style="min-height:44px;">Save idea</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Add Launcher Modal -->
   <div id="launcherModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="launcherModalTitle">
     <div class="modal-sheet">
@@ -2116,11 +2241,12 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="brain.js?v=2.1.0"></script>
   <script>
     (function () {
       "use strict";
 
-      const APP_VERSION = "2.0.3";
+      const APP_VERSION = "2.1.0";
       const STORAGE_KEY = "suxen_command_state_v2";
       const DEFAULT_DRIVE_URL = "https://docs.google.com/document/d/1Eb2SMllh6mw5DU9A1ax7lZfbG8cyMYW5SGGtet5bqc8/edit";
 
@@ -2359,6 +2485,11 @@
       let projectSearch = "";
       let logAiFilter = "all";
       let expandedNotes = new Set();
+      let openRows = new Set();
+      let freshRows = new Set();
+      let openGroups = new Set();
+      let newsStatus = "";
+      let brain = null;
 
       // DOM Helper
       const $ = (id) => document.getElementById(id);
@@ -2430,6 +2561,7 @@
           return applySeedUpdate({
             schemaVersion: 2,
             seedBuild: parsed.seedBuild,
+            news: parsed.news,
             driveHubUrl: parsed.driveHubUrl || DEFAULT_DRIVE_URL,
             focusIndex: Number.isFinite(parsed.focusIndex) ? parsed.focusIndex : 0,
             projects: parsed.projects,
@@ -2446,9 +2578,111 @@
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (brain) brain.rebuild(state);
         } catch (err) {
           showToast("Storage full — export JSON backup in System.");
         }
+      }
+
+      // ---------- Project news (data.json) ----------
+      // AIs edit data.json in the GitHub repo. The app reads it on open and takes over only what changed
+      // there since the last read, so edits made on this device stay until an AI updates the same field.
+      const NEWS_FIELDS = ["name", "category", "status", "priority", "stage", "progress", "estTime", "ais", "nextStep", "notes", "links"];
+      const STATUSES = ["Active", "Paused", "Blocked", "Done"];
+
+      function cleanNewsProject(raw) {
+        if (!raw || typeof raw.id !== "string" || !raw.id || typeof raw.name !== "string" || !raw.name.trim()) return null;
+        const p = { id: raw.id };
+        ["name", "category", "priority", "stage", "estTime", "nextStep", "notes"].forEach((k) => {
+          if (typeof raw[k] === "string") p[k] = raw[k];
+        });
+        if (STATUSES.includes(raw.status)) p.status = raw.status;
+        if (Number.isFinite(raw.progress)) p.progress = Math.max(0, Math.min(100, Math.round(raw.progress)));
+        if (Array.isArray(raw.ais)) p.ais = raw.ais.filter((a) => typeof a === "string");
+        if (Array.isArray(raw.links)) {
+          p.links = raw.links.filter((l) => l && typeof l.label === "string" && /^https?:\/\//i.test(l.url))
+            .map((l) => ({ label: l.label, url: l.url, type: String(l.type || "repo") }));
+        }
+        return p;
+      }
+
+      function newsMemory(projects, logIds) {
+        const mem = { projects: {}, logs: logIds };
+        projects.forEach((p) => {
+          mem.projects[p.id] = {};
+          NEWS_FIELDS.forEach((f) => { if (p[f] !== undefined) mem.projects[p.id][f] = clone(p[f]); });
+        });
+        return mem;
+      }
+
+      function mergeNews(data) {
+        if (!data || !Array.isArray(data.projects)) throw new Error("Project list is not readable");
+        const seen = state.news && state.news.projects ? state.news : newsMemory(DEFAULT_STATE.projects, DEFAULT_STATE.logs.map((l) => l.id));
+        const incoming = data.projects.map(cleanNewsProject).filter(Boolean);
+        const changed = [];
+        incoming.forEach((p) => {
+          const before = seen.projects[p.id];
+          const mine = state.projects.find((x) => x.id === p.id) || (before ? null : state.projects.find((x) => x.name.toLowerCase() === p.name.toLowerCase()));
+          if (!mine) {
+            if (before) return; // deleted on this device
+            state.projects.push({ category: "System", status: "Active", priority: "Medium", stage: "", progress: 0, estTime: "", ais: [], nextStep: "", notes: "", links: [], updatedAt: todayISO(), ...clone(p) });
+            changed.push(p.id);
+            return;
+          }
+          let touched = false;
+          NEWS_FIELDS.forEach((f) => {
+            if (p[f] === undefined) return;
+            const now = JSON.stringify(p[f]);
+            if (before && now === JSON.stringify(before[f])) return;
+            if (now === JSON.stringify(mine[f])) return;
+            mine[f] = clone(p[f]);
+            touched = true;
+          });
+          if (touched) { mine.updatedAt = todayISO(); changed.push(mine.id); }
+        });
+        const logs = (Array.isArray(data.logs) ? data.logs : [])
+          .filter((l) => l && typeof l.id === "string" && typeof l.summary === "string")
+          .map((l) => ({ id: l.id, ai: String(l.ai || "AI"), date: String(l.date || todayISO()), project: String(l.project || "General"), summary: l.summary, nextStep: String(l.nextStep || "") }));
+        const fresh = logs.filter((l) => !seen.logs.includes(l.id) && !state.logs.some((x) => x.id === l.id));
+        if (fresh.length) {
+          state.logs = fresh.concat(state.logs).map((l, i) => [l, i]).sort((a, b) => String(b[0].date).localeCompare(String(a[0].date)) || a[1] - b[1]).map((x) => x[0]);
+        }
+        state.news = newsMemory(incoming, [...new Set(seen.logs.concat(logs.map((l) => l.id)))]);
+        // Keep remembering projects that left the list, so a deleted one does not come back.
+        Object.keys(seen.projects).forEach((id) => { if (!state.news.projects[id]) state.news.projects[id] = seen.projects[id]; });
+        return { changed, fresh };
+      }
+
+      let newsBusy = false;
+      async function syncNews(manual) {
+        if (!location.protocol.startsWith("http") || newsBusy) return;
+        newsBusy = true;
+        try {
+          const res = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const { changed, fresh } = mergeNews(await res.json());
+          saveState();
+          changed.forEach((id) => freshRows.add(id));
+          newsStatus = "Checked " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          if (changed.length || fresh.length) {
+            renderAll();
+            const who = [...new Set(fresh.map((l) => l.ai))].join(" and ");
+            showToast(changed.length ? `${changed.length} project${changed.length > 1 ? "s" : ""} updated${who ? " by " + who : ""}` : `New log entry from ${who}`);
+          } else if (manual) showToast("No new project news");
+        } catch (err) {
+          console.warn("Project news:", err);
+          newsStatus = navigator.onLine === false ? "Offline, showing saved projects" : "News could not load, showing saved projects";
+          if (manual) showToast("Project news could not load. Try again later.");
+        } finally {
+          newsBusy = false;
+          renderNewsStatus();
+        }
+      }
+
+      function renderNewsStatus() {
+        $("newsNote").textContent = newsStatus;
+        $("newsReadout").textContent = newsStatus || "Not checked yet";
+        $("railSyncMeta").textContent = newsStatus || "Project news not checked yet";
       }
 
       function escapeHtml(str) {
@@ -2597,7 +2831,8 @@
 
       // Tab Navigation
       const TAB_TITLES = {
-        command: "Command Center",
+        command: "Home",
+        brain: "Brain",
         sync: "AI Sync Bridge",
         inbox: "Fast Capture Inbox",
         system: "System & Launchpad"
@@ -2615,7 +2850,10 @@
         });
 
         $("desktopPageTitle").textContent = TAB_TITLES[tabName];
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.body.classList.toggle("on-brain", tabName === "brain");
+        window.scrollTo({ top: 0 });
+        if (tabName === "brain") openBrain();
+        else if (brain) brain.pause();
       }
 
       // AI Badge Helper
@@ -2644,7 +2882,7 @@
       // Sync Drive URL across all buttons
       function syncDriveLinks() {
         const url = state.driveHubUrl || DEFAULT_DRIVE_URL;
-        ["headerDriveHubBtn", "railDriveHubLink", "syncDriveHubLink"].forEach((id) => {
+        ["headerDriveHubBtn", "railDriveHubLink", "syncDriveHubLink", "homeDriveBtn"].forEach((id) => {
           const el = $(id);
           if (el) el.href = url;
         });
@@ -2697,7 +2935,8 @@
         const focusPool = activeProjects.length ? activeProjects : state.projects;
         if (!focusPool.length) {
           $("focusTitle").textContent = "No projects yet";
-          $("focusAction").textContent = "Tap + New in the top bar to create your first project.";
+          $("focusAction").textContent = "Tap + Project at the top to add your first one.";
+          $("focusDoneBtn").style.display = $("handRow").style.display = "none";
           $("focusTimePill").textContent = "⏱ 1 min";
           $("focusOpenLinkBtn").style.display = "none";
           return;
@@ -2707,17 +2946,20 @@
         $("focusTitle").textContent = `${focusProj.name} · ${focusProj.progress}%`;
         $("focusAction").textContent = focusProj.nextStep || "Define the next concrete action.";
         $("focusTimePill").textContent = `⏱ ${focusProj.estTime || "5 min"}`;
-        $("focusCopyPromptBtn").dataset.projectId = focusProj.id;
-
-        const firstLink = focusProj.links && focusProj.links[0];
-        if (firstLink && firstLink.url) {
-          $("focusOpenLinkBtn").href = firstLink.url;
-          $("focusOpenLinkBtn").textContent = `${firstLink.label} ↗`;
-          $("focusOpenLinkBtn").style.display = "inline-flex";
-        } else {
-          $("focusOpenLinkBtn").style.display = "none";
+        $("focusCard").dataset.projectId = focusProj.id;
+        $("focusDoneBtn").style.display = $("handRow").style.display = "";
+        const link = mainLink(focusProj);
+        const openBtn = $("focusOpenLinkBtn");
+        openBtn.style.display = link ? "inline-flex" : "none";
+        if (link) {
+          openBtn.href = link.url;
+          openBtn.textContent = isPlayLink(link) ? "▶ Play" : `Open ${link.label}`;
         }
       }
+
+      const isPlayLink = (l) => l.type === "play" || /play/i.test(l.label);
+      const mainLink = (p) => (p.links || []).find((l) => l.url && isPlayLink(l)) || (p.links || []).find((l) => l.url) || null;
+      const focusProject = () => state.projects.find((p) => p.id === $("focusCard").dataset.projectId) || null;
 
       // Render Projects Grid
       function renderProjects() {
@@ -2742,18 +2984,28 @@
           return;
         }
 
-        grid.innerHTML = filtered.map((p) => {
+        const cardHtml = (p) => {
           const isExpanded = expandedNotes.has(p.id);
+          const isOpen = openRows.has(p.id);
           const aiBadges = (p.ais || []).map((ai) => `<span class="pill ${aiPillClass(ai)}">${escapeHtml(ai)}</span>`).join("");
           const linksHtml = (p.links || []).filter((l) => l.url).map((l) => {
-            const isPlay = l.type === "play" || /play/i.test(l.label);
+            const isPlay = isPlayLink(l);
             return `<a class="ext-link ${isPlay ? "play-link" : ""}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${isPlay ? "▶" : "↗"} ${escapeHtml(l.label)}</a>`;
           }).join("");
-
           const pct = Math.max(0, Math.min(100, Number(p.progress) || 0));
 
           return `
-            <article class="project-card ${p.priority === "High" ? "priority-high" : ""} ${p.status === "Done" ? "status-done" : ""}" data-id="${escapeHtml(p.id)}">
+            <article class="project-card ${p.status === "Done" ? "status-done" : ""}" data-id="${escapeHtml(p.id)}">
+              <button type="button" class="project-row" data-action="toggle-row" data-id="${escapeHtml(p.id)}" aria-expanded="${isOpen}">
+                <span class="row-dot ${escapeHtml(String(p.status).toLowerCase())}" title="${escapeHtml(p.status)}"></span>
+                <span style="min-width:0;">
+                  <span class="row-name">${escapeHtml(p.name.replace(/\s*\(.*\)\s*$/, ""))}${freshRows.has(p.id) ? `<span class="row-new">New</span>` : ""}</span>
+                  <span class="row-stage">${escapeHtml(p.stage || "In progress")}</span>
+                </span>
+                <span><span class="row-pct mono">${pct}%</span><span class="row-meter"><i style="width:${pct}%"></i></span></span>
+                <span class="row-chevron" aria-hidden="true">›</span>
+              </button>
+              ${isOpen ? `<div class="project-body">
               <div class="card-top">
                 <div class="card-meta-badges">
                   <button type="button" class="pill ${statusPillClass(p.status)}" data-action="cycle-status" data-id="${escapeHtml(p.id)}" title="Tap to change status">● ${escapeHtml(p.status)}</button>
@@ -2761,24 +3013,6 @@
                   ${aiBadges}
                 </div>
                 <button type="button" class="btn btn-ghost btn-sm" data-action="edit-project" data-id="${escapeHtml(p.id)}" title="Edit project">Edit</button>
-              </div>
-
-              <div class="card-title-row">
-                <h3 class="card-title">${escapeHtml(p.name)}</h3>
-                <div class="card-stage">${escapeHtml(p.stage || "In progress")}</div>
-              </div>
-
-              <div class="progress-block">
-                <div class="progress-head">
-                  <span class="progress-pct mono">${pct}%</span>
-                  <div class="nudge-group">
-                    <button type="button" class="nudge-btn mono" data-action="nudge" data-delta="-5" data-id="${escapeHtml(p.id)}">-5%</button>
-                    <button type="button" class="nudge-btn mono" data-action="nudge" data-delta="5" data-id="${escapeHtml(p.id)}">+5%</button>
-                  </div>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill ${pct >= 75 ? "high" : ""}" style="width:${pct}%"></div>
-                </div>
               </div>
 
               <div class="next-box">
@@ -2799,11 +3033,25 @@
               <div class="card-footer">
                 <div class="card-links">${linksHtml}</div>
                 <div class="card-utils">
+                  <button type="button" class="nudge-btn mono" data-action="nudge" data-delta="-5" data-id="${escapeHtml(p.id)}">-5%</button>
+                  <button type="button" class="nudge-btn mono" data-action="nudge" data-delta="5" data-id="${escapeHtml(p.id)}">+5%</button>
                   <button type="button" class="btn btn-sm" data-action="copy-project-prompt" data-id="${escapeHtml(p.id)}">Copy AI Prompt</button>
                 </div>
               </div>
-            </article>
-          `;
+              </div>` : ""}
+            </article>`;
+        };
+
+        if (projectFilter !== "all" || q) {
+          grid.innerHTML = filtered.map(cardHtml).join("");
+          return;
+        }
+        const quiet = ["Paused", "Done"];
+        grid.innerHTML = filtered.filter((p) => !quiet.includes(p.status)).map(cardHtml).join("") + quiet.map((status) => {
+          const group = filtered.filter((p) => p.status === status);
+          if (!group.length) return "";
+          const open = openGroups.has(status);
+          return `<button type="button" class="group-toggle" data-group="${status}" aria-expanded="${open}">${open ? "▾" : "▸"} ${status} (${group.length})</button>` + (open ? group.map(cardHtml).join("") : "");
         }).join("");
       }
 
@@ -2913,6 +3161,8 @@
         renderLogs();
         renderInbox();
         renderSystem();
+        renderNewsStatus();
+        renderBrainPanel();
       }
 
       // Build Copy-Ready Sync Briefs
@@ -2933,7 +3183,7 @@
             lines.push(`${l.ai} - ${l.date} [${l.project}]: ${l.summary}`);
           });
         }
-        lines.push(``, `When we finish, output a 6-line SUXEN Smart Import block (Project, AI, Status, Progress, Summary, Next Step) and include time estimates.`);
+        lines.push(``, `When we finish: if you can edit the GitHub repo 5274zpwnkr-dot/suxen, update data.json as its README explains. Otherwise output a 6-line SUXEN Smart Import block (Project, AI, Status, Progress, Summary, Next Step). Include time estimates.`);
         return lines.join("\n");
       }
 
@@ -2947,7 +3197,7 @@
           `Current Next Action (${project.estTime || "5 min"}): ${project.nextStep}`,
           project.notes ? `Specs/Rules: ${project.notes}` : "",
           ``,
-          `Tell me how long the next step will take first, keep it practical and iPhone-friendly, and finish with a SUXEN Smart Import block.`
+          `Tell me how long the next step will take first, keep it practical and iPhone-friendly. When we finish: if you can edit the GitHub repo 5274zpwnkr-dot/suxen, update data.json as its README explains. Otherwise finish with a SUXEN Smart Import block.`
         ].filter(Boolean).join("\n");
       }
 
@@ -3084,6 +3334,71 @@
         $("projectModal").classList.remove("open");
       }
 
+      function openDone(proj) {
+        $("doneModal").dataset.projectId = proj.id;
+        $("doneModalTitle").textContent = `Done: ${proj.name.replace(/\s*\(.*\)\s*$/, "")}`;
+        $("doneSummary").value = proj.nextStep || "";
+        $("doneNext").value = "";
+        $("doneProgress").value = Number(proj.progress) || 0;
+        $("doneProgressReadout").textContent = `${$("doneProgress").value}%`;
+        $("doneWhole").checked = false;
+        $("doneModal").classList.add("open");
+      }
+
+      function openBrain() {
+        if (!window.SuxenBrain) {
+          $("brainPanel").innerHTML = "<h2>The brain could not load</h2><p>Check your connection, then use Force Reload in System.</p>";
+          return;
+        }
+        if (!brain) {
+          brain = window.SuxenBrain.create({
+            canvas: $("brainCanvas"),
+            onSelect: () => renderBrainPanel(),
+            inset: () => window.innerWidth >= 960 ? { top: 60, bottom: 20, right: 360 } : { top: 58, bottom: 168, right: 0 }
+          });
+          brain.rebuild(state);
+        }
+        renderBrainPanel();
+        brain.start();
+      }
+
+      function renderBrainPanel() {
+        if (!brain) return;
+        const node = brain.nodes().find((n) => n.key === brain.selected());
+        $("brainFilter").querySelectorAll("[data-brain-ai]").forEach((c) => {
+          c.classList.toggle("active", c.dataset.brainAi === (node && node.type === "ai" ? node.id : node ? null : ""));
+        });
+        const steps = `<button type="button" class="brain-step" data-brain="prev" aria-label="Previous neuron">‹</button><button type="button" class="brain-step" data-brain="next" aria-label="Next neuron">›</button>`;
+        const head = (title, sub) => `<div class="brain-panel-head"><div><h2>${escapeHtml(title)}</h2>${sub ? `<p style="margin-top:2px;">${escapeHtml(sub)}</p>` : ""}</div>${steps}</div>`;
+        const lastLog = (test) => state.logs.find(test);
+        let html = "";
+        if (!node) {
+          const ideas = state.inbox.filter((i) => !i.done).length;
+          const count = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
+          html = head("Your brain", `${count(state.projects.length, "project")}, ${count(state.logs.length, "handoff")}, ${count(ideas, "idea")}`) +
+            `<p>Tap a neuron. Drag to turn, pinch to zoom. The ring is progress, and more sparks mean more AI handoffs.</p>`;
+        } else if (node.type === "project") {
+          const p = state.projects.find((x) => x.id === node.id);
+          const link = mainLink(p);
+          html = head(p.name.replace(/\s*\(.*\)\s*$/, ""), `${p.progress}%, ${String(p.status).toLowerCase()}. ${p.stage || ""}`) +
+            `<p class="clamp">${escapeHtml(p.nextStep || "No next step yet.")}</p><div class="brain-actions">` +
+            (link ? `<a class="btn btn-primary" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${isPlayLink(link) ? "▶ Play" : "Open " + escapeHtml(link.label)}</a>` : "") +
+            `<button type="button" class="btn" data-brain="open" data-id="${escapeHtml(p.id)}">Details</button><button type="button" class="btn" data-brain="done" data-id="${escapeHtml(p.id)}">Done</button></div>`;
+        } else if (node.type === "ai") {
+          const mine = state.projects.filter((p) => (p.ais || []).some((a) => window.SuxenBrain.aiKey(a) === node.id));
+          const log = lastLog((l) => window.SuxenBrain.aiKey(l.ai) === node.id);
+          const site = document.querySelector(`[data-hand="${node.label}"]`);
+          html = head(node.label, `Works on ${mine.length} project${mine.length === 1 ? "" : "s"}`) +
+            `<p class="clamp">${escapeHtml(log ? `Last, on ${log.project}: ${log.summary}` : "No handoffs yet.")}</p><div class="brain-actions">` +
+            (site ? `<a class="btn btn-primary" href="${escapeHtml(site.href)}" target="_blank" rel="noopener noreferrer">Open ${escapeHtml(node.label)}</a>` : "") +
+            `<button type="button" class="btn" data-brain="brief">Copy brief</button></div>`;
+        } else {
+          const idea = state.inbox.find((i) => i.id === node.id);
+          html = head(idea ? idea.tag : "Idea", "") + `<p class="clamp">${escapeHtml(idea ? idea.text : "")}</p><div class="brain-actions"><button type="button" class="btn" data-brain="inbox">Open Inbox</button></div>`;
+        }
+        $("brainPanel").innerHTML = html;
+      }
+
       // Wire All Event Listeners
       function bindEvents() {
         // Navigation tabs (both rail + bottom nav)
@@ -3107,10 +3422,123 @@
           renderTelemetryAndFocus();
         });
 
-        $("focusCopyPromptBtn").addEventListener("click", () => {
-          const pid = $("focusCopyPromptBtn").dataset.projectId;
-          const proj = state.projects.find((p) => p.id === pid);
-          if (proj) copyText(buildProjectPrompt(proj), `Copied kickoff prompt for ${proj.name}`);
+        $("handRow").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-hand]");
+          const proj = focusProject();
+          if (btn && proj) copyText(buildProjectPrompt(proj), `Copied. Paste it in ${btn.dataset.hand}.`);
+        });
+
+        $("homeBriefBtn").addEventListener("click", () => copyText(buildFullSyncBrief(), "Copied a brief of all projects"));
+        $("homePasteBtn").addEventListener("click", async () => {
+          let text = "";
+          try { text = await navigator.clipboard.readText(); } catch (err) { /* paste by hand instead */ }
+          switchTab("sync");
+          if (parseSmartImport(text)) {
+            $("smartImportInput").value = text;
+            updateSmartImportPreview();
+            showToast("Check the preview, then apply it");
+          } else {
+            showToast("Paste the AI's update block here");
+          }
+          $("smartImportInput").scrollIntoView({ block: "center" });
+          $("smartImportInput").focus({ preventScroll: true });
+        });
+
+        $("findToggleBtn").addEventListener("click", () => {
+          const bar = $("projectToolbar");
+          bar.hidden = !bar.hidden;
+          $("findToggleBtn").setAttribute("aria-expanded", String(!bar.hidden));
+          if (!bar.hidden) { $("projectSearchInput").focus(); return; }
+          projectSearch = $("projectSearchInput").value = "";
+          $("projectFilters").querySelector('[data-filter="all"]').click();
+        });
+
+        // Quick dialogs
+        const closeModal = (id) => $(id).classList.remove("open");
+        document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeModal(b.dataset.close)));
+        ["doneModal", "ideaModal"].forEach((id) => $(id).addEventListener("click", (e) => { if (e.target === $(id)) closeModal(id); }));
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+        });
+
+        $("focusDoneBtn").addEventListener("click", () => { const p = focusProject(); if (p) openDone(p); });
+        $("doneProgress").addEventListener("input", (e) => { $("doneProgressReadout").textContent = `${e.target.value}%`; });
+        $("doneWhole").addEventListener("change", (e) => {
+          if (!e.target.checked) return;
+          $("doneProgress").value = 100;
+          $("doneProgressReadout").textContent = "100%";
+        });
+        $("doneForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const proj = state.projects.find((p) => p.id === $("doneModal").dataset.projectId);
+          if (!proj) return;
+          const next = $("doneNext").value.trim();
+          const whole = $("doneWhole").checked;
+          state.logs.unshift({ id: "log-" + Date.now(), ai: "Joris", date: todayISO(), project: proj.name, summary: $("doneSummary").value.trim() || "Step finished.", nextStep: next });
+          proj.nextStep = next || (whole ? "Finished." : "Decide the next step.");
+          proj.progress = parseInt($("doneProgress").value, 10) || 0;
+          if (next) proj.estTime = "";
+          if (whole) proj.status = "Done";
+          else state.focusIndex = (state.focusIndex || 0) + 1;
+          proj.updatedAt = todayISO();
+          saveState();
+          renderAll();
+          closeModal("doneModal");
+          showToast(whole ? `${proj.name} is finished` : "Saved to the log");
+        });
+
+        $("headerIdeaBtn").addEventListener("click", () => {
+          $("ideaInput").value = "";
+          $("ideaModal").classList.add("open");
+          $("ideaInput").focus();
+        });
+        $("ideaForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const text = $("ideaInput").value.trim();
+          if (!text) { showToast("Type your idea first"); return; }
+          state.inbox.unshift({ id: "idea-" + Date.now(), text, tag: $("ideaTag").value, date: todayISO(), done: false });
+          saveState();
+          renderAll();
+          closeModal("ideaModal");
+          showToast("Idea saved in Inbox");
+        });
+
+        // Brain
+        $("brainFilter").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-brain-ai]");
+          if (!btn || !brain) return;
+          const key = "a:" + btn.dataset.brainAi;
+          if (btn.dataset.brainAi && !brain.nodes().some((n) => n.key === key)) { showToast("That AI has no projects yet"); return; }
+          brain.select(btn.dataset.brainAi ? key : null);
+        });
+        $("brainPanel").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-brain]");
+          if (!btn) return;
+          const act = btn.dataset.brain, id = btn.dataset.id;
+          if (act === "prev" || act === "next") {
+            brain.step(act === "next" ? 1 : -1);
+            const again = $("brainPanel").querySelector(`[data-brain="${act}"]`);
+            if (again) again.focus({ preventScroll: true });
+          } else if (act === "open") {
+            const p = state.projects.find((x) => x.id === id);
+            if (!p) return;
+            openRows.add(id);
+            if (["Paused", "Done"].includes(p.status)) openGroups.add(p.status);
+            switchTab("command");
+            renderProjects();
+            const card = $("projectsGrid").querySelector(`.project-card[data-id="${CSS.escape(id)}"]`);
+            if (card) card.scrollIntoView({ block: "center" });
+          } else if (act === "done") {
+            const p = state.projects.find((x) => x.id === id);
+            if (p) openDone(p);
+          } else if (act === "brief") {
+            copyText(buildFullSyncBrief(), "Copied a brief of all projects");
+          } else if (act === "inbox") switchTab("inbox");
+        });
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) { if (brain) brain.pause(); return; }
+          if (brain && currentTab === "brain") brain.resume();
+          syncNews(false);
         });
 
         // Project Search & Filter Chips
@@ -3129,6 +3557,13 @@
 
         // Project Grid Delegated Actions
         $("projectsGrid").addEventListener("click", (e) => {
+          const group = e.target.closest("[data-group]");
+          if (group) {
+            const g = group.dataset.group;
+            if (!openGroups.delete(g)) openGroups.add(g);
+            renderProjects();
+            return;
+          }
           const btn = e.target.closest("[data-action]");
           if (!btn) return;
           const action = btn.dataset.action;
@@ -3136,7 +3571,13 @@
           const proj = state.projects.find((p) => p.id === id);
           if (!proj) return;
 
-          if (action === "nudge") {
+          if (action === "toggle-row") {
+            freshRows.delete(id);
+            if (!openRows.delete(id)) openRows.add(id);
+            renderProjects();
+            const row = $("projectsGrid").querySelector(`.project-card[data-id="${CSS.escape(id)}"] .project-row`);
+            if (row) row.focus({ preventScroll: true });
+          } else if (action === "nudge") {
             const delta = parseInt(btn.dataset.delta, 10) || 0;
             proj.progress = Math.max(0, Math.min(100, (Number(proj.progress) || 0) + delta));
             proj.updatedAt = todayISO();
@@ -3210,6 +3651,9 @@
             links,
             updatedAt: todayISO()
           };
+
+          const current = id ? state.projects.find((p) => p.id === id) : null;
+          if (current && Array.isArray(current.links)) links.push(...current.links.slice(2));
 
           if (id) {
             const idx = state.projects.findIndex((p) => p.id === id);
@@ -3483,7 +3927,7 @@
         });
 
         // System Update & Backup Controls
-        $("checkUpdateBtn").addEventListener("click", () => checkForRemoteUpdate(true));
+        $("checkUpdateBtn").addEventListener("click", () => { syncNews(false); checkForRemoteUpdate(true); });
         $("forceRefreshBtn").addEventListener("click", () => {
           const clean = location.href.split("?")[0];
           location.replace(clean + "?r=" + Date.now());
@@ -3524,6 +3968,7 @@
             state = applySeedUpdate({
               schemaVersion: 2,
               seedBuild: parsed.seedBuild,
+              news: parsed.news,
               driveHubUrl: parsed.driveHubUrl || DEFAULT_DRIVE_URL,
               focusIndex: parsed.focusIndex || 0,
               projects: parsed.projects,
@@ -3534,6 +3979,7 @@
             applyPoleHandoff(state);
             saveState();
             renderAll();
+            syncNews(false);
             closeSyncCodeModal();
             showToast("State imported successfully!");
           } catch (err) {
@@ -3566,6 +4012,7 @@
               state = applySeedUpdate({
                 schemaVersion: 2,
                 seedBuild: parsed.seedBuild,
+                news: parsed.news,
                 driveHubUrl: parsed.driveHubUrl || DEFAULT_DRIVE_URL,
                 focusIndex: parsed.focusIndex || 0,
                 projects: parsed.projects,
@@ -3576,6 +4023,7 @@
               applyPoleHandoff(state);
               saveState();
               renderAll();
+              syncNews(false);
               showToast("Backup restored!");
             } catch (err) {
               showToast("Invalid SUXEN JSON file");
@@ -3599,6 +4047,7 @@
           state = clone(DEFAULT_STATE);
           saveState();
           renderAll();
+          syncNews(false);
           showToast("Reset to synced defaults");
         });
       }
@@ -3645,6 +4094,7 @@
       renderAll();
       updateClock();
       setInterval(updateClock, 30000);
+      syncNews(false);
       setTimeout(() => checkForRemoteUpdate(false), 2500);
     })();
   </script>

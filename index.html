@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
-  <meta name="suxen-version" content="2.0.2" />
-  <meta name="suxen-build" content="2026-12-30-prague-video" />
+  <meta name="suxen-version" content="2.0.3" />
+  <meta name="suxen-build" content="2026-12-30-launchpad" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1600,7 +1600,7 @@
       <div class="rail-footer">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
           <span><span class="status-dot"></span>Local Save Active</span>
-          <span class="mono" style="color:var(--cyan);">v2.0.2</span>
+          <span class="mono" style="color:var(--cyan);">v2.0.3</span>
         </div>
         <div id="railSyncMeta" style="font-size:11px;color:var(--text-muted);">Synced with Drive Hub</div>
       </div>
@@ -1868,7 +1868,7 @@
                   <h2 class="panel-title">Web App & Auto-Update</h2>
                   <p class="panel-subtitle">Same Home Screen icon updates automatically via GitHub Pages.</p>
                 </div>
-                <span class="version-chip mono">v2.0.2</span>
+                <span class="version-chip mono">v2.0.3</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--text-secondary);">
                 <div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(7,10,16,0.55);border-radius:8px;border:1px solid var(--border);">
@@ -2120,7 +2120,7 @@
     (function () {
       "use strict";
 
-      const APP_VERSION = "2.0.2";
+      const APP_VERSION = "2.0.3";
       const STORAGE_KEY = "suxen_command_state_v2";
       const DEFAULT_DRIVE_URL = "https://docs.google.com/document/d/1Eb2SMllh6mw5DU9A1ax7lZfbG8cyMYW5SGGtet5bqc8/edit";
 
@@ -3611,7 +3611,34 @@
         el.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       }
 
+      // One-time repair of the deleted Spielberg shortcut on existing devices.
+      // Keep user-defined names, ordering, and any subsequent deliberate removal.
+      function restoreSpielbergOnce() {
+        const key = STORAGE_KEY + "_spielberg_203";
+        try {
+          if (localStorage.getItem(key)) return;
+          const original = DEFAULT_STATE.launchers.find(l => l.id === "l-f1");
+          const canonical = url => String(url || "").trim().replace(/[?#].*$/, "").replace(/\/+$/, "").toLowerCase();
+          if (!state.launchers.some(l => l.id === original.id || canonical(l.url) === canonical(original.url))) {
+            const prague = state.launchers.findIndex(l => l.id === "l-prague");
+            const autobahn = state.launchers.findIndex(l => l.id === "l-auto");
+            const at = prague >= 0 ? prague + 1 : autobahn >= 0 ? autobahn : state.launchers.length;
+            state.launchers.splice(at, 0, clone(original));
+            // Patch only the launcher list in storage, preserving other saved fields.
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            if (saved && Array.isArray(saved.launchers)) {
+              saved.launchers = state.launchers;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+            }
+          }
+          localStorage.setItem(key, "1");
+        } catch (err) {
+          console.warn("Could not save the Spielberg shortcut repair", err);
+        }
+      }
+
       // Boot
+      restoreSpielbergOnce();
       if (applyPoleHandoff(state)) saveState();
       setupPwaAssets();
       bindEvents();

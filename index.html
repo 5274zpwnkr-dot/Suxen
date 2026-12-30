@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
-  <meta name="suxen-version" content="2.0.1" />
-  <meta name="suxen-build" content="2026-12-30-pp23" />
+  <meta name="suxen-version" content="2.0.2" />
+  <meta name="suxen-build" content="2026-12-30-prague-video" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1600,7 +1600,7 @@
       <div class="rail-footer">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
           <span><span class="status-dot"></span>Local Save Active</span>
-          <span class="mono" style="color:var(--cyan);">v2.0.1</span>
+          <span class="mono" style="color:var(--cyan);">v2.0.2</span>
         </div>
         <div id="railSyncMeta" style="font-size:11px;color:var(--text-muted);">Synced with Drive Hub</div>
       </div>
@@ -1868,7 +1868,7 @@
                   <h2 class="panel-title">Web App & Auto-Update</h2>
                   <p class="panel-subtitle">Same Home Screen icon updates automatically via GitHub Pages.</p>
                 </div>
-                <span class="version-chip mono">v2.0.1</span>
+                <span class="version-chip mono">v2.0.2</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--text-secondary);">
                 <div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(7,10,16,0.55);border-radius:8px;border:1px solid var(--border);">
@@ -2120,12 +2120,47 @@
     (function () {
       "use strict";
 
-      const APP_VERSION = "2.0.1";
+      const APP_VERSION = "2.0.2";
       const STORAGE_KEY = "suxen_command_state_v2";
       const DEFAULT_DRIVE_URL = "https://docs.google.com/document/d/1Eb2SMllh6mw5DU9A1ax7lZfbG8cyMYW5SGGtet5bqc8/edit";
 
+      // Bump SEED_BUILD whenever the built-in cards below change, so phones with saved data get the new text too.
+      const SEED_BUILD = "2026-12-30.1";
+      const SEED_NEW_PROJECTS = ["rs6-tiktok", "ai-curve-tiktok"];
+      const SEED_NEW_LOGS = ["log-2026-12-30-claude-prague", "log-2026-12-30-claude-video"];
+      // Previous built-in values. A saved field is replaced only if it still matches, so hand edits are kept.
+      const SEED_PREVIOUS = {
+        "prague-drive": {
+          "stage": "Update 1 · 3D Free Driving",
+          "progress": 35,
+          "estTime": "5 min",
+          "ais": [
+            "ChatGPT"
+          ],
+          "nextStep": "Test proportional steering, saved TC/ABS toggles, and Vltava river road recovery on iPhone 15 Safari.",
+          "notes": "Open-world 3D free driving in Prague targeting iPhone Safari landscape. README documents proportional steering, saved TC & ABS settings, and automatic road recovery after entering the Vltava. Progress % pending your first live test."
+        },
+        "autobahn-tiktok": {
+          "stage": "9:16 German Performance Car Series",
+          "ais": [
+            "Gemini",
+            "ChatGPT"
+          ],
+          "estTime": "5 min",
+          "nextStep": "Confirm the next car and opening hook shot for the escalation edit (keep earlier RS6 V4 paused).",
+          "notes": "Keep strictly separate from Astra and Spielberg-F1. Phone-first 9:16 framing: open with strongest hook, large numbers, short labels, full-quality export only. Also set up clean public read-only repo sharing if needed."
+        },
+        "astra-video": {
+          "ais": [
+            "ChatGPT"
+          ],
+          "notes": "Separate video project from Autobahn series. V1 hit 524 views and 8 likes in 16 hours. V5 focused on GPT. V6 replaced the robotic arm ending with 5 seconds of detailed ASML chipmaking imagery (stored in ChatGPT Library as Astra-V6.mp4)."
+        }
+      };
+
       const DEFAULT_STATE = {
         schemaVersion: 2,
+        seedBuild: SEED_BUILD,
         driveHubUrl: DEFAULT_DRIVE_URL,
         focusIndex: 0,
         projects: [
@@ -2154,17 +2189,17 @@
             category: "3D Game",
             status: "Active",
             priority: "High",
-            stage: "Update 1 · 3D Free Driving",
-            progress: 35,
-            estTime: "5 min",
-            ais: ["ChatGPT"],
-            nextStep: "Test proportional steering, saved TC/ABS toggles, and Vltava river road recovery on iPhone 15 Safari.",
-            notes: "Open-world 3D free driving in Prague targeting iPhone Safari landscape. README documents proportional steering, saved TC & ABS settings, and automatic road recovery after entering the Vltava. Progress % pending your first live test.",
+            stage: "v5.5 live · Architecture, materials & lighting",
+            progress: 60,
+            estTime: "10 min",
+            ais: ["ChatGPT", "Claude"],
+            nextStep: "Play v5.5 on iPhone 15 in landscape: drive Karlova, the river and the tunnel, try all 3 cockpits, and add ?debug=1 to the link to read the FPS (goal 60).",
+            notes: "Free driving in Prague for iPhone Safari landscape. Cars: Golf GTI, RS 6 Avant, 911 GT3. Done since Update 1 — U2: street details, landmarks, 12 drivable courtyards. U3: 3 more bridges, Letná tunnel, underground parking, tap-to-open city map (39 km of roads). U4: working traffic lights, trams 7/9/17/26, pedestrians, Light/Normal/Busy traffic. U5: 3 cockpits, crash dents, new grip and engine sound. v5.5: detailed facades, water reflections, bloom, fog, colour grading. If it runs slowly, add ?lite to the link. No iPhone FPS result logged yet. One improvement at a time. 60% is Claude's estimate — adjust it after your test.",
             links: [
               { label: "Play Live", url: "https://5274zpwnkr-dot.github.io/open-wrld-game-prague/", type: "play" },
               { label: "GitHub Repo", url: "https://github.com/5274zpwnkr-dot/open-wrld-game-prague", type: "repo" }
             ],
-            updatedAt: "2026-12-29"
+            updatedAt: "2026-12-30"
           },
           {
             id: "autobahn-tiktok",
@@ -2172,16 +2207,16 @@
             category: "Video",
             status: "Active",
             priority: "Medium",
-            stage: "9:16 German Performance Car Series",
+            stage: "Sommer 2014 posted · Sommer 2005 in production",
             progress: 60,
             estTime: "5 min",
-            ais: ["Gemini", "ChatGPT"],
-            nextStep: "Confirm the next car and opening hook shot for the escalation edit (keep earlier RS6 V4 paused).",
-            notes: "Keep strictly separate from Astra and Spielberg-F1. Phone-first 9:16 framing: open with strongest hook, large numbers, short labels, full-quality export only. Also set up clean public read-only repo sharing if needed.",
+            ais: ["Gemini", "ChatGPT", "Claude"],
+            nextStep: "Continue Sommer 2005 with Claude on the PC. Start with the opening shot: the BMW already closing in through the Golf's mirror.",
+            notes: "Ep. 1 Sommer 2014 (Golf GTI → Audi RS4 → 911 Turbo S): posted, did well. Ep. 2 Sommer 2005 (red Golf 5 GTI → blue BMW M3 E46 → silver Porsche Carrera GT): being made with Claude on the PC, last noted 25 Dec. Ep. 3 idea Sommer 1995 (Golf III VR6 → Audi RS2 Avant → 911 Turbo 993): Gemini's script and shot list are ready. Formula: 9:16, 1080×1920, 60 fps, 40–50 s, start at speed, one key number at a time top-left, yellow-pill captions, calm deep German voice, electronic music, clean end cut, one full-quality export. Check the car model matches the year before rendering. Keep separate from Astra and Spielberg-F1.",
             links: [
               { label: "GitHub Repo", url: "https://github.com/5274zpwnkr-dot/es-ist-sommer-2010", type: "repo" }
             ],
-            updatedAt: "2026-12-29"
+            updatedAt: "2026-12-30"
           },
           {
             id: "astra-video",
@@ -2192,11 +2227,41 @@
             stage: "V6 Exported (ASML Chipmaking Cut)",
             progress: 85,
             estTime: "2 min",
-            ais: ["ChatGPT"],
+            ais: ["ChatGPT", "Claude"],
             nextStep: "Review the last 5 seconds of Astra-V6.mp4 (ASML chipmaking shot) against brief before publishing.",
-            notes: "Separate video project from Autobahn series. V1 hit 524 views and 8 likes in 16 hours. V5 focused on GPT. V6 replaced the robotic arm ending with 5 seconds of detailed ASML chipmaking imagery (stored in ChatGPT Library as Astra-V6.mp4).",
+            notes: "Separate from the Autobahn series. V1 (24 s, Saturn) is posted: 524 views and 8 likes in 16 hours. V3 falcon cut is in Drive; a Concorde remake of it was started with Claude on 24 Dec, result not logged. V5 focused on GPT. V6 swaps the robotic arm ending for 5 seconds of ASML chipmaking (Astra-V6.mp4 in the ChatGPT Library), not confirmed as posted. Style for new cuts: about 25 s, fast TikTok edit, realistic prompt opening, few science slides, short punchy text, inside TikTok safe zones.",
             links: [],
-            updatedAt: "2026-12-29"
+            updatedAt: "2026-12-30"
+          },
+          {
+            id: "rs6-tiktok",
+            name: "Audi RS6 TikTok",
+            category: "Video",
+            status: "Paused",
+            priority: "Low",
+            stage: "V4 stopped · Rebuild plan ready",
+            progress: 30,
+            estTime: "5 min",
+            ais: ["Claude", "ChatGPT"],
+            nextStep: "When you want to restart: download one accurate RS6 3D model for the rotating car shot.",
+            notes: "Paused at your request. V3 exists (56 s, 20 red slides). Rebuild choices from 26 Dec: wide format, about 35 s, AI voice from Claude, rotating 3D car, look of the Lamborghini SVJ reference, sound of the VW diesel reference. Lessons: open on the best moment, not the boot; avoid a boxy model, tiny labels and repeated slides. 30% is Claude's estimate.",
+            links: [],
+            updatedAt: "2026-12-30"
+          },
+          {
+            id: "ai-curve-tiktok",
+            name: "AI Curve TikTok",
+            category: "Video",
+            status: "Active",
+            priority: "Medium",
+            stage: "V3 · Last two slides need a reset",
+            progress: 65,
+            estTime: "5 min",
+            ais: ["Claude"],
+            nextStep: "Decide what the last two slides should show, then have Claude rebuild only that ending.",
+            notes: "30 s remake about how fast AI is improving. Viewer should feel amazed and want to learn and adapt. White intro, dark climax, smooth speed-ramp edit, same music, few graphs. Last noted 25 Dec. 65% is Claude's estimate.",
+            links: [],
+            updatedAt: "2026-12-30"
           },
           {
             id: "suxen-hub",
@@ -2217,6 +2282,22 @@
           }
         ],
         logs: [
+          {
+            id: "log-2026-12-30-claude-prague",
+            ai: "Claude",
+            date: "2026-12-30",
+            project: "Prague Drive (Open Prague)",
+            summary: "Card brought up to date from GitHub: the game went from Update 1 to v5.5 on 28–29 Dec (courtyards, tunnel, city map, trams, traffic lights, pedestrians, cockpits, crash dents, reflections and new lighting).",
+            nextStep: "Test v5.5 on iPhone 15 and note the FPS (10 min)."
+          },
+          {
+            id: "log-2026-12-30-claude-video",
+            ai: "Claude",
+            date: "2026-12-30",
+            project: "TikTok Videos",
+            summary: "Sommer 2014 marked as posted, Sommer 2005 as the current episode, Sommer 1995 script ready as the one after. Added cards for the RS6 video (paused) and the AI Curve video. Astra notes updated.",
+            nextStep: "Continue Sommer 2005, starting with the opening mirror shot (5 min)."
+          },
           {
             id: "log-2026-12-30-chatgpt-pp23",
             ai: "ChatGPT",
@@ -2316,21 +2397,46 @@
         return true;
       }
 
+      function applySeedUpdate(saved) {
+        if (String(saved.seedBuild || "") >= SEED_BUILD) return saved;
+        Object.keys(SEED_PREVIOUS).forEach((id) => {
+          const mine = saved.projects.find((p) => p.id === id);
+          const fresh = DEFAULT_STATE.projects.find((p) => p.id === id);
+          if (!mine || !fresh) return;
+          Object.keys(SEED_PREVIOUS[id]).forEach((field) => {
+            if (JSON.stringify(mine[field]) !== JSON.stringify(SEED_PREVIOUS[id][field])) return;
+            mine[field] = clone(fresh[field]);
+            mine.updatedAt = fresh.updatedAt;
+          });
+        });
+        SEED_NEW_PROJECTS.forEach((id) => {
+          if (saved.projects.some((p) => p.id === id)) return;
+          const hubIndex = saved.projects.findIndex((p) => p.id === "suxen-hub");
+          const at = hubIndex < 0 ? saved.projects.length : hubIndex;
+          saved.projects.splice(at, 0, clone(DEFAULT_STATE.projects.find((p) => p.id === id)));
+        });
+        const newLogs = DEFAULT_STATE.logs.filter((l) => SEED_NEW_LOGS.includes(l.id) && !saved.logs.some((x) => x.id === l.id));
+        saved.logs = clone(newLogs).concat(saved.logs);
+        saved.seedBuild = SEED_BUILD;
+        return saved;
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return clone(DEFAULT_STATE);
           const parsed = JSON.parse(raw);
           if (!parsed || !Array.isArray(parsed.projects)) return clone(DEFAULT_STATE);
-          return {
+          return applySeedUpdate({
             schemaVersion: 2,
+            seedBuild: parsed.seedBuild,
             driveHubUrl: parsed.driveHubUrl || DEFAULT_DRIVE_URL,
             focusIndex: Number.isFinite(parsed.focusIndex) ? parsed.focusIndex : 0,
             projects: parsed.projects,
             logs: Array.isArray(parsed.logs) ? parsed.logs : clone(DEFAULT_STATE.logs),
             inbox: Array.isArray(parsed.inbox) ? parsed.inbox : [],
             launchers: Array.isArray(parsed.launchers) && parsed.launchers.length ? parsed.launchers : clone(DEFAULT_STATE.launchers)
-          };
+          });
         } catch (err) {
           console.warn("SUXEN state reset due to parse error:", err);
           return clone(DEFAULT_STATE);
@@ -3415,15 +3521,16 @@
               parsed = JSON.parse(raw);
             }
             if (!parsed || !Array.isArray(parsed.projects)) throw new Error("Invalid data");
-            state = {
+            state = applySeedUpdate({
               schemaVersion: 2,
+              seedBuild: parsed.seedBuild,
               driveHubUrl: parsed.driveHubUrl || DEFAULT_DRIVE_URL,
               focusIndex: parsed.focusIndex || 0,
               projects: parsed.projects,
               logs: Array.isArray(parsed.logs) ? parsed.logs : [],
               inbox: Array.isArray(parsed.inbox) ? parsed.inbox : [],
               launchers: Array.isArray(parsed.launchers) && parsed.launchers.length ? parsed.launchers : clone(DEFAULT_STATE.launchers)
-            };
+            });
             applyPoleHandoff(state);
             saveState();
             renderAll();
@@ -3456,15 +3563,16 @@
             try {
               const parsed = JSON.parse(String(reader.result));
               if (!parsed || !Array.isArray(parsed.projects)) throw new Error("Invalid backup");
-              state = {
+              state = applySeedUpdate({
                 schemaVersion: 2,
+                seedBuild: parsed.seedBuild,
                 driveHubUrl: parsed.driveHubUrl || DEFAULT_DRIVE_URL,
                 focusIndex: parsed.focusIndex || 0,
                 projects: parsed.projects,
                 logs: Array.isArray(parsed.logs) ? parsed.logs : [],
                 inbox: Array.isArray(parsed.inbox) ? parsed.inbox : [],
                 launchers: Array.isArray(parsed.launchers) && parsed.launchers.length ? parsed.launchers : clone(DEFAULT_STATE.launchers)
-              };
+              });
               applyPoleHandoff(state);
               saveState();
               renderAll();

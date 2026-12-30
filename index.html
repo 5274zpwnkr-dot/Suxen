@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
-  <meta name="suxen-version" content="2.0.0" />
-  <meta name="suxen-build" content="2026-12-30" />
+  <meta name="suxen-version" content="2.0.1" />
+  <meta name="suxen-build" content="2026-12-30-pp23" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1600,7 +1600,7 @@
       <div class="rail-footer">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
           <span><span class="status-dot"></span>Local Save Active</span>
-          <span class="mono" style="color:var(--cyan);">v2.0.0</span>
+          <span class="mono" style="color:var(--cyan);">v2.0.1</span>
         </div>
         <div id="railSyncMeta" style="font-size:11px;color:var(--text-muted);">Synced with Drive Hub</div>
       </div>
@@ -1771,7 +1771,7 @@
               </div>
               <button type="button" id="pasteExampleBtn" class="btn btn-ghost btn-sm">Load Example</button>
             </div>
-            <textarea id="smartImportInput" class="textarea mono" style="font-size:13.5px;" placeholder="- Project: Spielberg-F1&#10;- AI: Claude&#10;- Status: Active&#10;- Progress: 80%&#10;- Summary: Verified V15 source and tightened rear mirror frame rate.&#10;- Next Step: Run 5-min tilt test on iPhone 15 Safari"></textarea>
+            <textarea id="smartImportInput" class="textarea mono" style="font-size:13.5px;" placeholder="- Project: Spielberg-F1&#10;- AI: Claude&#10;- Status: Active&#10;- Progress: 75%&#10;- Summary: V23 is live. Check the latest Drive handoff.&#10;- Next Step: Test V23 at Spa on iPhone 15 (5 min)"></textarea>
 
             <div id="importPreviewBox" class="import-preview">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -1868,7 +1868,7 @@
                   <h2 class="panel-title">Web App & Auto-Update</h2>
                   <p class="panel-subtitle">Same Home Screen icon updates automatically via GitHub Pages.</p>
                 </div>
-                <span class="version-chip mono">v2.0.0</span>
+                <span class="version-chip mono">v2.0.1</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--text-secondary);">
                 <div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(7,10,16,0.55);border-radius:8px;border:1px solid var(--border);">
@@ -1998,7 +1998,7 @@
         <div class="form-row-2">
           <div>
             <label class="field-label" for="editStage">Version / Stage</label>
-            <input id="editStage" class="input" type="text" placeholder="E.g., V15 → V16 planned" />
+            <input id="editStage" class="input" type="text" placeholder="E.g., V23 live" />
           </div>
           <div>
             <label class="field-label" for="editPriority">Priority</label>
@@ -2120,7 +2120,7 @@
     (function () {
       "use strict";
 
-      const APP_VERSION = "2.0.0";
+      const APP_VERSION = "2.0.1";
       const STORAGE_KEY = "suxen_command_state_v2";
       const DEFAULT_DRIVE_URL = "https://docs.google.com/document/d/1Eb2SMllh6mw5DU9A1ax7lZfbG8cyMYW5SGGtet5bqc8/edit";
 
@@ -2135,16 +2135,18 @@
             category: "3D Game",
             status: "Active",
             priority: "High",
-            stage: "V15 → V16 Planned (Three.js r128)",
+            stage: "Pole position V23 live · V24 next",
             progress: 75,
             estTime: "5–10 min",
             ais: ["Gemini", "ChatGPT", "Claude"],
-            nextStep: "Identify latest playable HTML build and test race start, tilt steering, rear mirror & 60 FPS before V16 graphics pass.",
-            notes: "Start from latest HTML in 5274zpwnkr-dot/Spielberg-F1. Visuals: liveries, car proportions, cockpit wheel/hands, ground contact, smooth mirror. Racing: unified AI/guide apex line, 0–100 difficulty, subtle sparks, tyre wear, 1 AI pit stop. Keep Three.js r128, embedded audio, /duel, 2D fallback, 3 cameras, 4 mobile steering modes. Target 60 FPS. No ERS or damage.",
+            nextStep: "Test Spa on iPhone 15 in cockpit view with 20 cars on Medium, dry then wet. Record lowest FPS and spray visibility before V24.",
+            notes: "ChatGPT - Date: 2026-12-30. Pole position V23 is live. Read the latest SUXEN Drive handoff, then source/V23-notes.md in Spielberg-F1 on main. Check the current commit before editing. Use one AI editor at a time. V23 adds woven gloves, wet roads, spray, storm lighting and passing audio. Keep handling, opponents, joystick sensitivity 15, pedals, HUD, hidden cockpit halo, garage, music and saves unchanged. Target 45–60 FPS. Prioritise performance if the minimum is below 45. Edit source/src, compare tools/feel.py before and after, rebuild and test. Changes to app on main publish automatically. Progress tracks the wider project. V23 has shipped.",
+            poleHandoff: 23,
             links: [
+              { label: "V23 notes", url: "https://github.com/5274zpwnkr-dot/Spielberg-F1/blob/main/source/V23-notes.md", type: "repo" },
               { label: "GitHub Repo", url: "https://github.com/5274zpwnkr-dot/Spielberg-F1", type: "repo" }
             ],
-            updatedAt: "2026-12-29"
+            updatedAt: "2026-12-30"
           },
           {
             id: "prague-drive",
@@ -2216,6 +2218,14 @@
         ],
         logs: [
           {
+            id: "log-2026-12-30-chatgpt-pp23",
+            ai: "ChatGPT",
+            date: "2026-12-30",
+            project: "Spielberg-F1",
+            summary: "Pole position V23 is live. Cockpit, wet racing and pass-by sound were upgraded. Driving tests matched V22. Both builds passed 31/32 checks with the same V15 steering migration exception. Read the Drive handoff and source/V23-notes.md before V24.",
+            nextStep: "Check Spa on iPhone 15 at Medium with 20 cars, dry and wet. Report the lowest FPS and whether braking markers stay visible (5–10 min)."
+          },
+          {
             id: "log-2026-12-30-gemini",
             ai: "Gemini",
             date: "2026-12-30",
@@ -2282,6 +2292,28 @@
         const mm = String(d.getMonth() + 1).padStart(2, "0");
         const dd = String(d.getDate()).padStart(2, "0");
         return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function applyPoleHandoff(data) {
+        const p = data.projects.find(item => item && item.id === "spielberg-f1");
+        if (!p || p.poleHandoff >= 23) return false;
+        const latest = DEFAULT_STATE.projects.find(item => item.id === p.id);
+        const log = DEFAULT_STATE.logs.find(item => item.id === "log-2026-12-30-chatgpt-pp23");
+        const newer = /\bv(?:2[4-9]|[3-9]\d|\d{3,})\b/i.test(p.stage || "") || (p.updatedAt || "") > log.date;
+        if (newer) return false;
+        if (p.stage === "V15 → V16 Planned (Three.js r128)") p.stage = latest.stage;
+        if (p.nextStep === "Identify latest playable HTML build and test race start, tilt steering, rear mirror & 60 FPS before V16 graphics pass.") p.nextStep = latest.nextStep;
+        const prev = "Start from latest HTML in 5274zpwnkr-dot/Spielberg-F1. Visuals: liveries, car proportions, cockpit wheel/hands, ground contact, smooth mirror. Racing: unified AI/guide apex line, 0–100 difficulty, subtle sparks, tyre wear, 1 AI pit stop. Keep Three.js r128, embedded audio, /duel, 2D fallback, 3 cameras, 4 mobile steering modes. Target 60 FPS. No ERS or damage.";
+        if (!p.notes || p.notes === prev) p.notes = latest.notes;
+        else if (p.notes.includes(prev)) p.notes = p.notes.replace(prev, latest.notes);
+        else if (!p.notes.includes("source/V23-notes.md")) p.notes = latest.notes + "\n\n" + p.notes;
+        if (!Array.isArray(p.links)) p.links = [];
+        const notesLink = latest.links[0];
+        if (p.links.length < 2 && !p.links.some(l => l.url === notesLink.url)) p.links.push(clone(notesLink));
+        if (!data.logs.some(item => item.id === log.id)) data.logs.unshift(clone(log));
+        p.updatedAt = log.date;
+        p.poleHandoff = 23;
+        return true;
       }
 
       function loadState() {
@@ -2804,6 +2836,7 @@
         return [
           `Sync SUXEN — Working on: ${project.name}`,
           `Status: ${project.status} | Stage: ${project.stage} | Progress: ${project.progress}%`,
+          project.id === "spielberg-f1" ? `Drive Hub: ${state.driveHubUrl}` : "",
           linkList ? `Links: ${linkList}` : "",
           `Current Next Action (${project.estTime || "5 min"}): ${project.nextStep}`,
           project.notes ? `Specs/Rules: ${project.notes}` : "",
@@ -3156,9 +3189,9 @@
             "- Project: Spielberg-F1",
             "- AI: Claude",
             "- Status: Active",
-            "- Progress: 80%",
-            "- Summary: Verified V15 build on GitHub and improved rear-view mirror smoothness for iPhone 15.",
-            "- Next Step: Test race start and tilt steering at 60 FPS on iPhone Safari (5 min)"
+            "- Progress: 75%",
+            "- Summary: V23 is live. Read the latest Drive handoff.",
+            "- Next Step: Check Spa at Medium on iPhone 15, dry then wet (5–10 min)"
           ].join("\n");
           updateSmartImportPreview();
         });
@@ -3391,6 +3424,7 @@
               inbox: Array.isArray(parsed.inbox) ? parsed.inbox : [],
               launchers: Array.isArray(parsed.launchers) && parsed.launchers.length ? parsed.launchers : clone(DEFAULT_STATE.launchers)
             };
+            applyPoleHandoff(state);
             saveState();
             renderAll();
             closeSyncCodeModal();
@@ -3431,6 +3465,7 @@
                 inbox: Array.isArray(parsed.inbox) ? parsed.inbox : [],
                 launchers: Array.isArray(parsed.launchers) && parsed.launchers.length ? parsed.launchers : clone(DEFAULT_STATE.launchers)
               };
+              applyPoleHandoff(state);
               saveState();
               renderAll();
               showToast("Backup restored!");
@@ -3469,6 +3504,7 @@
       }
 
       // Boot
+      if (applyPoleHandoff(state)) saveState();
       setupPwaAssets();
       bindEvents();
       renderAll();
